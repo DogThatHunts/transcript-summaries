@@ -9349,5 +9349,23 @@
     "thumbnail_url": "https://img.youtube.com/vi/aLXtJC_8q3E/maxresdefault.jpg",
     "source_url": "https://www.youtube.com/watch?v=aLXtJC_8q3E",
     "published_at": "2026-11-28T19:55:30.154092+00:00"
+  },
+  {
+    "slug": "introduction-cs50-s-introduction-to-artificial-intelligence-with-python-2020-6867",
+    "title": "Introduction - CS50's Introduction to Artificial Intelligence with Python 2020",
+    "content_type": "short",
+    "word_count": 395,
+    "thumbnail_url": "https://img.youtube.com/vi/gR8QvFmNuLE/maxresdefault.jpg",
+    "source_url": "https://www.youtube.com/watch?v=gR8QvFmNuLE",
+    "published_at": "2026-11-28T21:27:40.594444+00:00"
+  },
+  {
+    "slug": "optimization-lecture-3-cs50-s-introduction-to-artificial-intelligence-with-pytho-6871",
+    "title": "Optimization - Lecture 3 - CS50's Introduction to Artificial Intelligence with Python 2020",
+    "content_type": "reading",
+    "word_count": 28216,
+    "thumbnail_url": "https://img.youtube.com/vi/qK46ET1xk2A/maxresdefault.jpg",
+    "source_url": "https://www.youtube.com/watch?v=qK46ET1xk2A",
+    "published_at": "2026-11-28T21:27:41.123135+00:00"
   }
 ]

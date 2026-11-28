@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Optimization - Lecture 3 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Optimization - Lecture 3 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</h1>
+        <p class="hero-subtitle">Learn how to use local search, linear programming, and constraint satisfaction to solve optimization problems in AI.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/qK46ET1xk2A/maxresdefault.jpg" alt="Optimization - Lecture 3 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020">
+
+        <article class="content">
+<h2>Lecture overview</h2>
+<p>This lecture delves into optimization problems in artificial intelligence, focusing on three main categories: local search, linear programming, and constraint satisfaction problems. Optimization is about choosing the best option from a set of possible options, and these methods provide different approaches to solving such problems.</p>
+<h2>Local search</h2>
+<h3>Introduction to Local search</h3>
+<p>Local search differs from traditional search algorithms like breadth-first search or A* search because it maintains a single node and moves to neighboring nodes based on whether they are better or worse than the current node. This method is particularly useful when the path to the solution is not important, and the goal is to find the optimal solution directly.</p>
+<h3>Example: hospital placement</h3>
+<p>One example of local search is placing hospitals on a grid to minimize the distance from houses to the nearest hospital. The goal is to find a configuration that minimizes the total distance from all houses to their nearest hospital. This can be visualized as a state-space landscape where each state represents a configuration of hospitals, and the height represents the cost of that configuration.</p>
+<h3>Hill Climbing algorithm</h3>
+<p>The hill climbing algorithm is a simple local search algorithm that starts at an initial state and moves to the highest-valued neighbor if trying to maximize or the lowest-valued neighbor if trying to minimize. The algorithm terminates when it reaches a local maximum or minimum, where no neighboring state is better.</p>
+<h3>Variants of Hill Climbing</h3>
+<ul>
+<li><strong>Steepest Ascent Hill Climbing</strong>: Chooses the best neighbor from all possible neighbors.</li>
+<li><strong>Stochastic Hill Climbing</strong>: Randomly chooses from higher-valued neighbors.</li>
+<li><strong>First Choice Hill Climbing</strong>: Chooses the first higher-valued neighbor it finds.</li>
+<li><strong>Random Restart Hill Climbing</strong>: Runs hill climbing multiple times with different starting points to increase the chances of finding the global optimum.</li>
+</ul>
+<h3>Simulated annealing</h3>
+<p>Simulated annealing is a more advanced local search algorithm that allows for occasional moves to worse states to escape local optima. It uses a temperature schedule that decreases over time, making it less likely to accept worse states as the algorithm progresses.</p>
+<h2>Linear programming</h2>
+<h3>Introduction to Linear programming</h3>
+<p>Linear programming involves optimizing a linear objective function subject to linear constraints. It is useful for problems where the goal is to maximize or minimize a linear function of real-numbered variables.</p>
+<h3>Example: factory Optimization</h3>
+<p>An example of linear programming is optimizing the production of two machines in a factory to minimize cost while meeting labor and output constraints. The problem can be formulated as a linear equation with constraints on labor and output.</p>
+<h3>Solving Linear programs</h3>
+<p>Algorithms like the simplex method and interior point algorithms can be used to solve linear programs efficiently. These algorithms can handle problems with multiple variables and constraints, providing optimal solutions.</p>
+<h2>Constraint satisfaction problems</h2>
+<h3>Introduction to Constraint satisfaction problems</h3>
+<p>Constraint satisfaction problems involve finding values for variables that satisfy a set of constraints. These problems can be represented as graphs where nodes represent variables and edges represent constraints.</p>
+<h3>Example: exam scheduling</h3>
+<p>An example of a constraint satisfaction problem is scheduling exams for courses such that no student has to take two exams on the same day. This can be represented as a graph where each node is a course, and each edge represents a constraint that two courses cannot be scheduled on the same day.</p>
+<h3>Solving Constraint satisfaction problems</h3>
+<p>Backtracking search is a common algorithm for solving constraint satisfaction problems. It involves assigning values to variables and backtracking when a conflict is encountered. Heuristics like minimum remaining values and degree heuristic can be used to improve the efficiency of the search.</p>
+<h3>Maintaining arc consistency</h3>
+<p>Maintaining arc consistency involves ensuring that for every value in a variable's domain, there is a consistent value for every neighboring variable. This can be done using algorithms like AC3, which enforces arc consistency across the entire problem.</p>
+<h2>Conclusion</h2>
+<p>Optimization problems in AI can be solved using various methods, including local search, linear programming, and constraint satisfaction. By formulating a problem as one of these types, known algorithms can be used to find optimal solutions efficiently. These methods are applicable to a wide range of problems, from facility location to scheduling and beyond.</p>
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=qK46ET1xk2A">Optimization - Lecture 3 - CS50's Introduction to Artificial Intelligence with Python 2020</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=qK46ET1xk2A" target="_blank" rel="noopener">Optimization - Lecture 3 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
