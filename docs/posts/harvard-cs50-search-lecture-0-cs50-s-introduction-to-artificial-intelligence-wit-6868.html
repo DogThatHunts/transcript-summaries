@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Harvard CS50 | Search - Lecture 0 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Harvard CS50 | Search - Lecture 0 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</h1>
+        <p class="hero-subtitle">Brian Yu introduces core AI search concepts — agents, states, frontiers, and algorithms from depth-first to A* — then extends them to adversarial games with minimax and alpha-beta pruning.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/WbzNRTTrX0g/maxresdefault.jpg" alt="Harvard CS50 | Search - Lecture 0 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020">
+
+        <article class="content">
+<h2>Introduction</h2>
+<p>Brian Yu welcomes students to CS50's Introduction to Artificial Intelligence with Python and outlines the course roadmap: search, knowledge, uncertainty, optimization, machine learning, neural networks, and natural language processing. Today's lecture focuses on search — the problem of finding a sequence of actions that leads an agent from an initial state to a goal.</p>
+<h2>Defining a search problem</h2>
+<p>Yu defines the key components:
+- <strong>agent</strong> — an entity that perceives its environment and acts on it (e.g., a car seeking a destination, or a puzzle solver).
+- <strong>state</strong> — a configuration of the agent in its environment (e.g., a particular arrangement of the 15-puzzle tiles).
+- <strong>initial state</strong> — where the agent begins.
+- <strong>actions(s)</strong> — a function returning the set of actions executable in state <em>s</em> (e.g., slide a tile up, down, left, or right).
+- <strong>transition model / result(s, a)</strong> — a function giving the state reached after performing action <em>a</em> in state <em>s</em>.
+- <strong>state space</strong> — all states reachable from the initial state via any sequence of actions, often represented as a graph of nodes (states) and edges (actions).
+- <strong>goal test</strong> — a way to determine whether a state is a goal (e.g., tiles in order, or arrival at a destination).
+- <strong>path cost</strong> — a numerical cost for each action; the objective is to find a solution (sequence of actions from initial to goal) with minimal total cost, ideally the <strong>optimal solution</strong>.</p>
+<h2>The general search algorithm and the frontier</h2>
+<p>The algorithm maintains a <strong>frontier</strong> — the set of nodes not yet explored — and an <strong>explored set</strong> of nodes already visited. Each <strong>node</strong> stores the state, its parent node, the action taken, and the path cost so far (enabling backtracking to reconstruct the solution).</p>
+<p>Pseudocode:
+1. Initialize frontier with the initial state; explored set empty.
+2. Loop:
+   - If frontier is empty → no solution.
+   - Remove a node from the frontier.
+   - If node passes goal test → return solution (backtrack via parents).
+   - Add node to explored set.
+   - Expand node: for each neighbor not in frontier or explored, add to frontier.</p>
+<p>The critical design choice is <strong>how to remove a node from the frontier</strong> — the data structure determines the search strategy.</p>
+<h2>Uninformed search strategies</h2>
+<h3>Depth-first search (DFS)</h3>
+<ul>
+<li>Frontier = <strong>stack</strong> (last-in, first-out).</li>
+<li>Always expands the deepest node; goes deep until a dead end, then backtracks.</li>
+<li>Guarantees a solution in finite state spaces, but <strong>not optimal</strong> — may find a longer path when a shorter one exists.</li>
+<li>Memory efficient (only stores current path).</li>
+</ul>
+<h3>Breadth-first search (BFS)</h3>
+<ul>
+<li>Frontier = <strong>queue</strong> (first-in, first-out).</li>
+<li>Always expands the shallowest node; explores layer by layer.</li>
+<li><strong>Optimal</strong> when all step costs are equal (finds shortest-path solution).</li>
+<li>Can explore many more states than DFS, using more memory.</li>
+</ul>
+<p>Yu demonstrates both on maze-solving code (<code>maze.py</code>), showing DFS exploring 399 states vs. BFS exploring only 77 on the same maze, yet both finding the optimal path. On a maze with multiple solutions, DFS can return a suboptimal path while BFS still finds the optimal one.</p>
+<h2>Informed search strategies</h2>
+<p>Uninformed strategies ignore problem-specific knowledge. <strong>Informed search</strong> uses a <strong>heuristic function h(n)</strong> — an estimate of the cost from node <em>n</em> to the goal.</p>
+<h3>Greedy best-first search (GBFS)</h3>
+<ul>
+<li>Expands the node with the <strong>lowest h(n)</strong> (appears closest to goal).</li>
+<li>Example heuristic: <strong>Manhattan distance</strong> (grid steps ignoring walls).</li>
+<li>Can be misled: a locally promising heuristic value may lead to a dead end or a longer overall path — <strong>not optimal</strong>.</li>
+</ul>
+<h3>A* search</h3>
+<ul>
+<li>Expands the node with the <strong>lowest f(n) = g(n) + h(n)</strong>, where <strong>g(n)</strong> is the actual cost to reach <em>n</em>.</li>
+<li>Balances progress made (g) with estimated remaining cost (h).</li>
+<li><strong>Optimal</strong> if <em>h(n)</em> is <strong>admissible</strong> (never overestimates true cost) and <strong>consistent</strong> (for every node <em>n</em> and successor <em>n'</em>, h(n) ≤ cost(n, n') + h(n')).</li>
+<li>On the same maze, A* finds the optimal path while exploring fewer states than BFS.</li>
+<li>Challenge: designing good heuristics that satisfy admissibility and consistency.</li>
+</ul>
+<h2>Adversarial search and minimax</h2>
+<p>When an opponent has opposing objectives (e.g., tic-tac-toe, chess), the problem becomes <strong>adversarial search</strong>.</p>
+<h3>Game formulation</h3>
+<ul>
+<li><strong>Initial state</strong> (empty board).</li>
+<li><strong>Player(s)</strong> — whose turn.</li>
+<li><strong>Actions(s)</strong> — legal moves.</li>
+<li><strong>Result(s, a)</strong> — new board after move.</li>
+<li><strong>Terminal test</strong> — game over (win/lose/draw).</li>
+<li><strong>Utility(s)</strong> — numeric value for terminal states (e.g., X wins = 1, O wins = -1, draw = 0).</li>
+<li><strong>Max player</strong> (X) tries to maximize utility; <strong>Min player</strong> (O) tries to minimize it.</li>
+</ul>
+<h3>Minimax algorithm</h3>
+<ul>
+<li>Recursive: <strong>max-value(s)</strong> returns utility if terminal, else max over actions of <strong>min-value(result(s, a))</strong>.</li>
+<li><strong>min-value(s)</strong> returns utility if terminal, else min over actions of <strong>max-value(result(s, a))</strong>.</li>
+<li>Each player assumes the opponent plays optimally.</li>
+<li>Yu traces a tic-tac-toe example, showing how values propagate up the game tree.</li>
+</ul>
+<h3>Alpha-beta pruning</h3>
+<ul>
+<li>Optimization: keep track of <strong>alpha</strong> (best value max can guarantee) and <strong>beta</strong> (best value min can guarantee).</li>
+<li>If a node's value is worse than a previously found alternative, prune the rest of that subtree — no need to explore further.</li>
+<li>Can dramatically reduce explored nodes without affecting the result.</li>
+</ul>
+<h3>Depth-limited minimax and evaluation functions</h3>
+<ul>
+<li>Games like chess have astronomical state spaces (10^29,000 possible games) — full minimax is intractable.</li>
+<li><strong>Depth-limited minimax</strong> stops at a fixed depth (e.g., 10-12 moves) and uses an <strong>evaluation function</strong> to estimate the utility of non-terminal states (e.g., material advantage in chess).</li>
+<li>Quality of the evaluation function determines AI strength.</li>
+</ul>
+<h2>Conclusion</h2>
+<p>Yu summarizes: search underpins many AI tasks — navigation, puzzle solving, game playing. The lecture covered uninformed (DFS, BFS), informed (GBFS, A<em>), and adversarial (minimax, alpha-beta, depth-limited) strategies. Next lecture will address </em><em>knowledge</em>* — how AI represents information and draws inferences.</p>
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WbzNRTTrX0g">Harvard CS50 | Search - Lecture 0 - CS50's Introduction to Artificial Intelligence with Python 2020</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=WbzNRTTrX0g" target="_blank" rel="noopener">Harvard CS50 | Search - Lecture 0 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>

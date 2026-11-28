@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Harvard CS50 | Neural Networks - Lecture 5 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Harvard CS50 | Neural Networks - Lecture 5 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</h1>
+        <p class="hero-subtitle">A comprehensive lecture on neural networks covering perceptrons, backpropagation, convolutional and recurrent architectures, and hands-on TensorFlow examples.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/J1QD9hLDEDY/maxresdefault.jpg" alt="Harvard CS50 | Neural Networks - Lecture 5 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020">
+
+        <article class="content">
+<h2>Introduction to neural networks</h2>
+<ul>
+<li>Neural networks were inspired by biological neurons in the 1940s, modeling how humans learn through interconnected neurons that receive, process, and propagate electrical signals.</li>
+<li>An artificial neural network (ANN) is a mathematical model mapping inputs to outputs using units (artificial neurons) connected by weighted edges.</li>
+<li>The simplest ANN takes inputs (e.g., x1, x2), computes a weighted sum plus a bias (or weight 0), and passes the result through an activation function to produce an output.</li>
+<li>Common activation functions include the step function (binary output), sigmoid (probabilistic S-curve), and ReLU (max(0, input)).</li>
+</ul>
+<h2>From perceptrons to multi-layer networks</h2>
+<ul>
+<li>A single-unit network (perceptron) can model linearly separable functions like OR (weights = 1, bias = -1) and AND (weights = 1, bias = -2) using a step activation.</li>
+<li>Real-world data is often not linearly separable; a single perceptron cannot learn complex decision boundaries (e.g., circular clusters).</li>
+<li>Solution: multi-layer neural networks with one or more hidden layers between input and output.</li>
+<li>Hidden units learn intermediate features or decision boundaries; combining them enables modeling non-linear functions.</li>
+<li>Deep neural networks stack multiple hidden layers, forming the basis of deep learning.</li>
+</ul>
+<h2>Training: gradient descent and backpropagation</h2>
+<ul>
+<li>Training means finding weights that minimize a loss function measuring prediction error.</li>
+<li>Gradient descent starts with random weights, computes the gradient (direction of steepest loss reduction) over data, and updates weights in small steps.</li>
+<li>Variants: stochastic gradient descent (one data point per step) and mini-batch gradient descent (small batches) trade accuracy for speed.</li>
+<li>Backpropagation extends gradient descent to hidden layers: compute output error, then propagate it backward layer by layer to estimate each hidden unit's error contribution based on weights, then update all weights.</li>
+<li>This algorithm makes training deep networks feasible.</li>
+</ul>
+<h2>Overfitting and dropout</h2>
+<ul>
+<li>Complex networks risk overfitting — memorizing training data instead of generalizing.</li>
+<li>Dropout randomly disables units during training, forcing the network to learn robust, distributed representations rather than relying on specific neurons.</li>
+</ul>
+<h2>Implementing neural networks with TensorFlow</h2>
+<ul>
+<li>TensorFlow (Google) and its Keras API simplify building and training networks.</li>
+<li>Example: banknote authentication (4 inputs → 8-unit ReLU hidden layer → 1 sigmoid output) achieves ~99.8% test accuracy after 20 epochs.</li>
+<li><code>model.fit</code> runs backpropagation; <code>model.evaluate</code> tests on held-out data; models can be saved for later inference.</li>
+</ul>
+<h2>Convolutional neural networks for computer vision</h2>
+<ul>
+<li>Images are grids of pixel values (0–255 per channel); flattening loses spatial structure and creates huge input layers.</li>
+<li><strong>Convolution</strong>: slide a kernel (e.g., 3×3 matrix) over the image, computing weighted sums to produce feature maps that highlight patterns like edges (e.g., kernel with 8 at center, -1 around detects boundaries).</li>
+<li><strong>Pooling</strong> (e.g., 2×2 max pooling) downsamples feature maps, reducing dimensionality and adding translation invariance.</li>
+<li><strong>CNN architecture</strong>: input → convolutional layers (learn multiple filters) → pooling → flatten → dense hidden layers → output (e.g., 10-unit softmax for MNIST digits).</li>
+<li>Demo: MNIST handwritten digit recognition reaches ~98.8% test accuracy; live drawing classification works robustly.</li>
+<li>CNNs mimic human vision: early layers detect edges/curves; deeper layers compose them into objects/parts.</li>
+</ul>
+<h2>Recurrent neural networks for sequences</h2>
+<ul>
+<li>Feedforward networks have fixed-size inputs/outputs; cannot handle variable-length sequences (e.g., video frames, sentences).</li>
+<li>Recurrent neural networks (RNNs) feed output back as input for the next step, maintaining internal state across time steps.</li>
+<li>Enables <strong>one-to-many</strong> (image → caption words), <strong>many-to-one</strong> (video frames → genre, text → sentiment), and <strong>many-to-many</strong> (translation: source words → target words) tasks.</li>
+<li>Long Short-Term Memory (LSTM) is a popular RNN variant for capturing long-range dependencies.</li>
+<li>Applications: image captioning (Microsoft Caption Bot), video analysis, speech recognition, machine translation (Google Translate).</li>
+</ul>
+<h2>Summary and next steps</h2>
+<ul>
+<li>Covered feedforward networks, CNNs, and RNNs — versatile tools for classification, vision, and sequence modeling.</li>
+<li>Other architectures exist (e.g., generative adversarial networks).</li>
+<li>Next lecture: natural language processing with AI.</li>
+</ul>
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=J1QD9hLDEDY">Harvard CS50 | Neural Networks - Lecture 5 - CS50's Introduction to Artificial Intelligence with Python 2020</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=J1QD9hLDEDY" target="_blank" rel="noopener">Harvard CS50 | Neural Networks - Lecture 5 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>

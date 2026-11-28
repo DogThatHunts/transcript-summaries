@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Harvard CS50 | Uncertainty - Lecture 2 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Harvard CS50 | Uncertainty - Lecture 2 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</h1>
+        <p class="hero-subtitle">David Malan explains how to use probability theory to model uncertainty in AI.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/D8RRq3TbtHU/maxresdefault.jpg" alt="Harvard CS50 | Uncertainty - Lecture 2 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020">
+
+        <article class="content">
+<h2>Introduction to Probability theory and Uncertainty in AI</h2>
+<p>Artificial intelligence (AI) often deals with uncertainty. Instead of knowing things for sure, AI must handle information with some probability. This lecture introduces probability theory and its applications in AI.</p>
+<h2>Probability basics</h2>
+<h3>Possible Worlds and Probability</h3>
+<ul>
+<li><strong>Possible Worlds</strong>: In probability, possible worlds represent all possible outcomes of an event. For example, rolling a die has six possible worlds: 1, 2, 3, 4, 5, and 6.</li>
+<li><strong>Probability</strong>: The probability of an event is the likelihood of that event occurring. It ranges from 0 (impossible) to 1 (certain).</li>
+</ul>
+<h3>Axioms of Probability</h3>
+<ul>
+<li><strong>Range</strong>: Probability values range between 0 and 1.</li>
+<li><strong>Summation</strong>: The sum of probabilities of all possible worlds equals 1.</li>
+</ul>
+<h3>Example: rolling Two dice</h3>
+<ul>
+<li><strong>Possible Worlds</strong>: When rolling two dice, each die has six possible outcomes. The combined possible worlds are all combinations of the two dice.</li>
+<li><strong>Probability Distribution</strong>: Not all outcomes are equally likely. For example, the sum of 7 is more likely than the sum of 12.</li>
+</ul>
+<h2>Conditional Probability</h2>
+<h3>Definition</h3>
+<ul>
+<li><strong>Conditional Probability</strong>: The probability of an event given some evidence. For example, the probability of rain today given that it rained yesterday.</li>
+<li><strong>Notation</strong>: P(A|B) represents the probability of A given B.</li>
+</ul>
+<h3>Calculating Conditional Probability</h3>
+<ul>
+<li><strong>Formula</strong>: P(A|B) = P(A ∩ B) / P(B)</li>
+<li><strong>Example</strong>: If the probability of both A and B happening is 0.2 and the probability of B happening is 0.4, then P(A|B) = 0.2 / 0.4 = 0.5.</li>
+</ul>
+<h3>Bayes' rule</h3>
+<ul>
+<li><strong>Formula</strong>: P(A|B) = P(B|A) * P(A) / P(B)</li>
+<li><strong>Example</strong>: If P(B|A) = 0.8, P(A) = 0.1, and P(B) = 0.4, then P(A|B) = (0.8 * 0.1) / 0.4 = 0.2.</li>
+</ul>
+<h2>Random Variables and Probability Distributions</h2>
+<ul>
+<li><strong>Random Variable</strong>: A variable that can take on multiple possible values with some probability.</li>
+<li><strong>Probability Distribution</strong>: The probability of each possible value of a random variable.</li>
+</ul>
+<h2>Independence</h2>
+<ul>
+<li><strong>Independence</strong>: Two events are independent if the knowledge of one does not influence the probability of the other.</li>
+<li><strong>Formula</strong>: P(A ∩ B) = P(A) * P(B) if A and B are independent.</li>
+</ul>
+<h2>Bayesian networks</h2>
+<h3>Structure</h3>
+<ul>
+<li><strong>Nodes</strong>: Represent random variables.</li>
+<li><strong>Edges</strong>: Represent dependencies between variables.</li>
+<li><strong>Probability Distributions</strong>: Each node has a probability distribution based on its parents.</li>
+</ul>
+<h3>Example: Train and Weather</h3>
+<ul>
+<li><strong>Variables</strong>: Rain, Maintenance, Train, Appointment.</li>
+<li><strong>Dependencies</strong>: Rain affects Maintenance and Train; Train affects Appointment.</li>
+</ul>
+<h3>Inference in bayesian networks</h3>
+<ul>
+<li><strong>Query</strong>: The variable we want to compute the distribution for.</li>
+<li><strong>Evidence</strong>: Observed variables.</li>
+<li><strong>Hidden Variables</strong>: Variables not observed or queried.</li>
+</ul>
+<h2>Markov chains and Hidden markov models</h2>
+<h3>Markov chains</h3>
+<ul>
+<li><strong>Definition</strong>: A sequence of random variables where each variable depends only on the previous one.</li>
+<li><strong>Example</strong>: Weather prediction based on the previous day's weather.</li>
+</ul>
+<h3>Hidden markov models</h3>
+<ul>
+<li><strong>Definition</strong>: A model with hidden states and observed emissions.</li>
+<li><strong>Example</strong>: Predicting weather based on observations of umbrellas.</li>
+</ul>
+<h2>Inference in Hidden markov models</h2>
+<ul>
+<li><strong>Filtering</strong>: Predicting the current state based on past observations.</li>
+<li><strong>Prediction</strong>: Predicting future states based on past observations.</li>
+<li><strong>Smoothing</strong>: Predicting past states based on past and future observations.</li>
+</ul>
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=D8RRq3TbtHU">Uncertainty - Lecture 2 - CS50's Introduction to Artificial Intelligence with Python 2020</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=D8RRq3TbtHU" target="_blank" rel="noopener">Harvard CS50 | Uncertainty - Lecture 2 - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
