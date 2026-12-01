@@ -464,3 +464,19 @@ body {
     .content > p:first-of-type { font-size: 1.12rem; }
     .content > p:first-of-type::first-letter { font-size: 3rem; }
 }
+
+
+/* Fact-check verdict labels (renderer adds .verdict-*; user 2026-12-01) */
+.verdict {
+    display: inline-block;
+    padding: 0 0.4em;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #1f2328;
+    border: 1px solid transparent;
+}
+.verdict-supported   { background: #d9f2dd; border-color: #a9dcb2; }   /* light green */
+.verdict-partly      { background: #ffe1c2; border-color: #f5b77a; }   /* orange */
+.verdict-unsupported,
+.verdict-opinion     { background: #fbd9e4; border-color: #f0a9c0; }   /* pink */

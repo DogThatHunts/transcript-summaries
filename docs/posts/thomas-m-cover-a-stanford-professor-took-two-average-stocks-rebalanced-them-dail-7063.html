@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Thomas M. Cover - A Stanford professor took two average stocks, rebalanced them daily, ...</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Thomas M. Cover - A Stanford professor took two average stocks, rebalanced them daily, ...</h1>
+        <p class="hero-subtitle">A lecture claims daily rebalancing and a universal portfolio beat buy-and-hold; the fact-check backs the theory but corrects the best split (55/45) and one attribution.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+
+        <article class="content">
+<p>A portfolio that is rebalanced back to fixed proportions every day can grow far faster than any stock it holds, and an investor who knows nothing about the market can come close to the best such portfolio chosen in hindsight. That is the core of this lecture on growth-optimal investing. The speaker argues that maximizing the expected logarithm of wealth, not expected return, is the natural goal for compounding money, and walks through its properties: it wins in the long run with probability one, it holds its own in a one-day contest, it acts as a yardstick against which every other strategy is a fair or losing bet, and it gives the same option price as Black-Scholes. Two average stocks, rebalanced daily, multiplied wealth roughly seventy-fold where holding them gave four and eight. The lecture then presents the universal portfolio, which uses only past prices and loses at most a polynomial factor to the best constant mix, and links all of it to information theory: entropy, mutual information and data compression. The fact-check supports the theory but corrects several numbers, the best split (55/45, not 52/48) and one attribution.</p>
+<h2>The major claims</h2>
+<p><strong>Matching the best mix in hindsight.</strong> The speaker says an algorithm using only past data can match the best constant-rebalanced portfolio in hindsight to first order in the exponent <code>⏱ 4:10</code> <strong class="verdict verdict-supported">[Supported]</strong>. This is the central result of <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/universal_portfolios.pdf">Cover (1991), "Universal Portfolios", Mathematical Finance</a>: it promises relative, not absolute, performance, but it holds for any bounded market sequence. (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-5">S5</a>)</p>
+<p><strong>The 52/48 split.</strong> The speaker says a constant 52/48 rebalance between the two example stocks reached the top of the curve, at "70-something" <code>⏱ 11:45</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The wealth figure is right, but the published best split is 55/45, with a wealth factor of about 73.6. The number matters because it is the headline example of the whole lecture. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<p><strong>Living off the fluctuations.</strong> Half cash, half a stock that doubles or halves at random earns about six percent per period with probability one, though neither asset goes anywhere on its own <code>⏱ 15:38</code> <strong class="verdict verdict-supported">[Supported]</strong>. The arithmetic checks out exactly, and it is the clearest demonstration of why rebalancing can create growth from volatility alone. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<p><strong>The value of side information.</strong> The extra growth that side information can buy is at most the mutual information, with equality in a horse-race market <code>⏱ 28:28</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The bound is proved, but the horse race is only one case of equality, not the only one, so the "if and only if" goes too far. (sources: <a class="srcref" href="#src-14">S14</a>, <a class="srcref" href="#src-20">S20</a>)</p>
+<p><strong>Four and eight become about 75.</strong> Returning to the example, the speaker says buy-and-hold gave factors of 4 and 8 while the 52/48 rebalance gave about 75 <code>⏱ 39:41</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The size of the gain is right; the published figures are 55/45 and 73.6, and the universal portfolio itself earned 38.67. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<h2>The goal: growth, not expected return</h2>
+<p>The lecture appears to be by Stanford's Thomas M. Cover. A <a target="_blank" rel="noopener" href="https://minghsiehece.usc.edu/?p=1148">USC listing</a> shows a talk by Cover titled "The Natural Mathematics that Arise in Investment and Information Theory". The speaker calls growth-optimal investing a natural and coherent theory. The speaker compares it to F = ma in physics and to the number pi.</p>
+<p>The speaker lists the properties that the talk will cover. The growth-optimal portfolio is stable. It is optimal in the short run and in the long run. It also acts as a numeraire, a unit of account. Relative to it, the wealth of any other portfolio is a martingale <code>⏱ 3:20</code> <strong class="verdict verdict-supported">[Supported]</strong>. Strictly, that wealth is a supermartingale, which is a fair or losing bet. (sources: <a class="srcref" href="#src-1">S1</a>, <a class="srcref" href="#src-2">S2</a>)</p>
+<p>The speaker then previews the main result. A universal algorithm uses only past prices. It needs no model of the market and works whatever the market does <code>⏱ 3:43</code> <strong class="verdict verdict-supported">[Supported]</strong>. The guarantee is relative: the algorithm can still lose money in a falling market. The algorithm matches the best constant-rebalanced portfolio in hindsight to first order in the exponent <code>⏱ 4:10</code> <strong class="verdict verdict-supported">[Supported]</strong> (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-5">S5</a>).</p>
+<p>The speaker compares this to universal data compression. The Lempel-Ziv algorithm compresses any file to its entropy limit as the file grows <code>⏱ 4:35</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. That statement is too broad. Lempel-Ziv reaches the entropy rate only for stationary ergodic sources. For an arbitrary single sequence, <a target="_blank" rel="noopener" href="https://www.icst.pku.edu.cn/mipl/docs/ziv_lempel_1978_variable-rate.pdf">Ziv &amp; Lempel (1978), "Compression of individual sequences via variable-rate coding", IEEE Trans. Inf. Theory</a> proves a weaker result. LZ matches the best finite-state compressor. (sources: <a class="srcref" href="#src-6">S6</a>, <a class="srcref" href="#src-7">S7</a>)</p>
+<h2>The setup: price relatives and portfolios</h2>
+<p>The model has m stocks. Each day, each stock has a price relative: the close divided by the open. A value of 1.02 means a 2% rise. A portfolio is a list of proportions that sum to one.</p>
+<p>A negative proportion means a short sale or a purchase on margin. The speaker says these two are basically the same thing when cash is an asset <code>⏱ 6:54</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. In the algebra, each is one negative weight. In practice, they are mirror-image bets with different costs and risks. A short sale can lose without limit, and margin carries interest. (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-8">S8</a>)</p>
+<p>The speaker then explains why mean-variance theory is not enough. If you maximize expected return alone, you put all your money in the stock with the highest expected value <code>⏱ 8:43</code> <strong class="verdict verdict-supported">[Supported]</strong>. This is a textbook result, and it is why the <a target="_blank" rel="noopener" href="https://homepage.sns.it/marmi/esameIUE/kelly.pdf">Kelly (1956), "A New Interpretation of Information Rate", Bell System Technical Journal</a> criterion maximizes expected log wealth instead. (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-9">S9</a>, <a class="srcref" href="#src-10">S10</a>) Mean-variance theory adds a limit on variance and gets the efficient frontier. But the growth-optimal portfolio need not lie on that frontier <code>⏱ 9:55</code> <strong class="verdict verdict-supported">[Supported]</strong>. Under special conditions it does lie on the frontier. (sources: <a class="srcref" href="#src-9">S9</a>, <a class="srcref" href="#src-11">S11</a>, <a class="srcref" href="#src-12">S12</a>)</p>
+<h2>Two average stocks, rebalanced</h2>
+<p>The investor decides each day how much to put in each stock. The decision uses only the past. The investor never invests more than the investor has.</p>
+<p>The example uses two small stocks over about 20 years. Kinark rose by a factor of four, and Iroquois rose by a factor of eight <code>⏱ 11:15</code> <strong class="verdict verdict-supported">[Supported]</strong>. The paper's figures are 4.13 and 8.92 over 22 years. A half-and-half rebalance beats both stocks. The speaker says a constant 52/48 rebalance reaches the top of the curve, at about 70-something <code>⏱ 11:45</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The published best split is 55/45, with a wealth factor of about 73.6. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<p>Each constant mix gives one wealth curve. Together, these curves form an envelope. A universal portfolio tries to track the maximum of this envelope, for any sequence of prices <code>⏱ 12:06</code> <strong class="verdict verdict-supported">[Supported]</strong>. It tracks the maximum to first order in the exponent, not exactly. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<h2>Why the geometric mean matters</h2>
+<p>In a market where each day is independent, wealth grows at the rate of the maximal expected log, called W<em>. For compounding assets, the geometric mean governs long-run growth, not the arithmetic mean <code>⏱ 14:13</code> </em><em>[Supported]</em>*. <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/paper82.pdf">Algoet &amp; Cover (1988), "Asymptotic Optimality and Asymptotic Equipartition Properties of Log-Optimum Investment", Annals of Probability</a> extends this result to general markets. (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-13">S13</a>, <a class="srcref" href="#src-14">S14</a>)</p>
+<p>The speaker gives a simple example. One asset is cash. The other is a "hot stock" that doubles or halves with equal probability. Neither asset goes anywhere on its own. A half-and-half rebalance earns about six percent per period with probability one <code>⏱ 15:38</code> <strong class="verdict verdict-supported">[Supported]</strong>. Each period, wealth becomes 1.5 or 0.75 times its value. The geometric mean of these two factors is about 1.06. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<h2>What makes a portfolio log-optimal</h2>
+<p>The Kuhn-Tucker conditions define the optimal portfolio. The speaker also poses an open question: does the growth rate as a function of the portfolio fix the distribution of prices?</p>
+<p>The speaker gives a simple test. Take a portfolio of two-thirds IBM and one-third Coca-Cola. If the expected proportions at the end of the day equal the starting proportions, the portfolio is log-optimal, and conversely <code>⏱ 21:29</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The forward direction is correct. The converse holds only when every weight is positive. An all-in-one-stock portfolio keeps its proportions but is usually not log-optimal. (sources: <a class="srcref" href="#src-15">S15</a>)</p>
+<p>The result does not need independent days. For Markov or dependent markets, the investor chooses the portfolio that is log-optimal given everything known so far.</p>
+<h2>Martingales and long-run growth</h2>
+<p>Compare any other causal investor with the log-optimal investor. The ratio of their wealths is a non-negative supermartingale <code>⏱ 23:47</code> <strong class="verdict verdict-supported">[Supported]</strong>. So the ratio converges with probability one, and its limit has an expected value of at most one. Algoet &amp; Cover (1988) prove this as the asymptotic optimality principle. (sources: <a class="srcref" href="#src-13">S13</a>, <a class="srcref" href="#src-16">S16</a>)</p>
+<p>The speaker adds a maximal bound. The chance that the ratio ever exceeds t is at most 1/t. The speaker attributes this bound to Kolmogorov, with the hedge "I think" <code>⏱ 24:10</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The bound is correct, but it is <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Ville%27s_inequality">Ville's inequality</a>, not Kolmogorov's. Kolmogorov's inequality is a different result about sums of independent variables. (sources: <a class="srcref" href="#src-17">S17</a>, <a class="srcref" href="#src-18">S18</a>, <a class="srcref" href="#src-19">S19</a>) The speaker illustrates the bound with a gambler who says "I was once up a million" in a fair casino.</p>
+<p>For ergodic markets, the log-optimal wealth goes to infinity at rate W<em> with probability one <code>⏱ 26:32</code> </em><em>[Supported]</em><em>. The nth root of wealth converges to e to the W</em>. "Goes to infinity" assumes that W* is positive. (sources: <a class="srcref" href="#src-13">S13</a>, <a class="srcref" href="#src-16">S16</a>)</p>
+<h2>Side information and the horse race</h2>
+<p>The speaker borrows from data compression again. Suppose the investor gets side information. The gain in growth rate is at most the mutual information between that information and the market <code>⏱ 28:28</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/transIT/1097barr.pdf">Barron &amp; Cover (1988), "A Bound on the Financial Value of Information", IEEE Trans. Inf. Theory</a> proves this bound. Equality holds in a horse-race market, where only one stock survives each day. But equality can hold in other cases too, so the "only" goes too far. (sources: <a class="srcref" href="#src-14">S14</a>, <a class="srcref" href="#src-20">S20</a>)</p>
+<p>In a side remark, the speaker mentions people who collect losing horse-race tickets to claim as losses. The speaker says this is illegal <code>⏱ 29:12</code> <strong class="verdict verdict-supported">[Supported]</strong>. The IRS allows gambling losses only against your own winnings, with records of your own bets. (sources: <a class="srcref" href="#src-21">S21</a>, <a class="srcref" href="#src-22">S22</a>, <a class="srcref" href="#src-23">S23</a>)</p>
+<h2>Option pricing</h2>
+<p>The speaker turns to <a target="_blank" rel="noopener" href="https://www.cs.princeton.edu/courses/archive/fall09/cos323/papers/black_scholes73.pdf">Black &amp; Scholes (1973), "The Pricing of Options and Corporate Liabilities", Journal of Political Economy</a>. A call option can be replicated with cash and stock. This gave a precise option price that did not exist before. Any other price allows arbitrage <code>⏱ 31:59</code> <strong class="verdict verdict-supported">[Supported]</strong>. Earlier formulas existed, but they needed unknown inputs such as the expected return of the stock. (sources: <a class="srcref" href="#src-24">S24</a>, <a class="srcref" href="#src-25">S25</a>)</p>
+<p>The speaker then links option pricing to growth. Analyze cash, a stock and an option with growth-optimal investing. The critical option price equals the Black-Scholes price <code>⏱ 33:40</code> <strong class="verdict verdict-supported">[Supported]</strong>. <a target="_blank" rel="noopener" href="https://econbiz.de/Record/the-numeraire-portfolio-long-john/10005477816">Long (1990), "The numeraire portfolio", Journal of Financial Economics</a> showed this link. It holds inside the Black-Scholes model, but not in every model. (sources: <a class="srcref" href="#src-26">S26</a>, <a class="srcref" href="#src-27">S27</a>)</p>
+<p>The speaker claims that growth optimality goes further. It can price options in incomplete markets, where replication fails <code>⏱ 34:09</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. This is partly correct. The growth-optimal portfolio exists in such markets and gives a price. But for a claim that cannot be replicated, that price rests on extra assumptions. It is not the unique no-arbitrage price. (sources: <a class="srcref" href="#src-1">S1</a>, <a class="srcref" href="#src-28">S28</a>, <a class="srcref" href="#src-29">S29</a>)</p>
+<h2>Entropy and the one-day contest</h2>
+<p>For ergodic markets, the speaker describes an asymptotic equipartition property. For a horse race with fair m-for-1 odds, a conservation law holds. The growth rate plus the entropy rate equals the log of the number of horses <code>⏱ 35:33</code> <strong class="verdict verdict-supported">[Supported]</strong>. This is a standard information-theory result. (sources: <a class="srcref" href="#src-30">S30</a>, <a class="srcref" href="#src-31">S31</a>)</p>
+<p>Next, the speaker treats the short run. Two investors play a one-day game: who ends with more money? An investor who uses the log-optimal portfolio with a fair randomization wins with probability at least one half <code>⏱ 37:19</code> <strong class="verdict verdict-supported">[Supported]</strong>. <a target="_blank" rel="noopener" href="https://ideas.repec.org/h/wsi/wschap/9789814293501_0012.html">Bell &amp; Cover (1980), "Competitive Optimality of Logarithmic Investment", Mathematics of Operations Research</a> proves this. The randomization exchanges the starting dollar for a fair random amount. (sources: <a class="srcref" href="#src-32">S32</a>, <a class="srcref" href="#src-33">S33</a>)</p>
+<h2>The universal portfolio</h2>
+<p>The speaker returns to Kinark and Iroquois. Buy-and-hold gave factors of 4 and 8. The 52/48 rebalance gave about 75, by living off the fluctuations <code>⏱ 39:41</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. The published figures are 55/45 and 73.6. (sources: <a class="srcref" href="#src-3">S3</a>) Wealth as a function of the mix always has a single peak, because the growth rate is concave.</p>
+<p>The speaker states that the minimax-regret problem has an exact solution. A universal scheme comes within a factor of about the square root of n of the best constant mix in hindsight, in any market <code>⏱ 42:17</code> <strong class="verdict verdict-supported">[Supported]</strong>. <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/hindsight.pdf">Ordentlich &amp; Cover (1998), "The Cost of Achieving the Best Portfolio in Hindsight", Mathematics of Operations Research</a> proves this for two stocks. For m stocks, the factor grows as n to the power (m-1)/2. (sources: <a class="srcref" href="#src-34">S34</a>, <a class="srcref" href="#src-35">S35</a>)</p>
+<p>The strategy is explicit. Start with half in each stock. Each day, set the proportions from the past performance of all constant mixes. This is the same as many separate investors, each with one fixed mix, whose wealth is pooled.</p>
+<h2>Leverage</h2>
+<p>Leverage can amplify the gain. Suppose a stock will rise by 2%. Buy two units of stock with minus one unit of cash. Each dollar then earns four pennies instead of two <code>⏱ 44:35</code> <strong class="verdict verdict-supported">[Supported]</strong>. This assumes free borrowing. In practice, margin interest reduces the gain, and leverage doubles losses too. (sources: <a class="srcref" href="#src-36">S36</a>, <a class="srcref" href="#src-37">S37</a>)</p>
+<p>If daily price changes stay within a limit, such as 10%, some long-short positions stay self-financing. A linear transformation maps these positions back to the long-only problem <code>⏱ 46:09</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. Cover's 1991 paper does handle margin with a change of variables. The sources do not show the general transformation that the speaker describes. (sources: <a class="srcref" href="#src-3">S3</a>)</p>
+<p>The speaker applies this to cash and the S&amp;P 500 over 13 months. The best long-only choice was all cash. The best leveraged mix in hindsight, long 6 units of cash and short 7 units of the S&amp;P, gave a factor of 2.3. The universal portfolio gave a factor of 1.1 <code>⏱ 49:24</code> <strong class="verdict verdict-unsupported">[Not supported]</strong>. No published source reports this figure. It appears to be the speaker's own unpublished calculation. (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-38">S38</a>)</p>
+<p>The speaker adds a warning. Over most periods, the universal wealth ends below one, but above the bound from hindsight <code>⏱ 49:48</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. As transcribed, "above what you could do with hindsight" cannot be right. Universal wealth is always at most the best mix in hindsight. The theory guarantees a lower bound relative to that best mix. Over short periods, universal wealth can end below one. (sources: <a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-35">S35</a>)</p>
+<h2>The link to information theory</h2>
+<p>In a horse-race market, the theory reduces to Kelly gambling and the entropy rate. The penalty for a wrong belief about the odds is the relative entropy. The cost of universality is a constant. The speaker says it is the same constant that Shtarkov found for data compression <code>⏱ 51:51</code> <strong class="verdict verdict-supported">[Supported]</strong>. Ordentlich &amp; Cover (1998) confirm this match. (sources: <a class="srcref" href="#src-34">S34</a>)</p>
+<p>The speaker summarizes. Growth-optimal investing is optimal in the long run. It is also optimal in the short run: you have more money than your opponent with probability at least one half <code>⏱ 52:42</code> <strong class="verdict verdict-partly">[Partly supported]</strong>. That short-run result needs the fair randomization of starting capital. <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/paper84.pdf">Bell &amp; Cover (1988), "Game-Theoretic Optimal Portfolios", Management Science</a> treats the same game. (sources: <a class="srcref" href="#src-15">S15</a>, <a class="srcref" href="#src-39">S39</a>) The theory also has martingale and equipartition properties, agrees with Black-Scholes, and extends to long and short positions.</p>
+<p><strong>Across the 31 linked claims:</strong> 19 supported, 11 partly supported, 0 opinion or hypothesis, 1 not supported.</p>
+<h2>All linked claims</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Time</th>
+<th>Claim</th>
+<th>Verdict</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>⏱ 3:20</code></td>
+<td>The speaker claims the growth-optimal portfolio acts as a numeraire under which any other portfolio's relative wealth is a (super)martingale.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-1">S1</a>, <a class="srcref" href="#src-2">S2</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>⏱ 3:43</code></td>
+<td>The speaker claims this universal algorithm needs no modeling or learning and works no matter what the market does, including crashes.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-4">S4</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>⏱ 4:10</code></td>
+<td>★ The speaker claims a portfolio algorithm using only past data can match the best constant rebalanced portfolio in hindsight to first order in the exponent.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-5">S5</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>⏱ 4:35</code></td>
+<td>The speaker claims the Lempel-Ziv algorithm compresses any file to its entropy limit as sequence length goes to infinity, as a parallel to universal investing.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-6">S6</a>, <a class="srcref" href="#src-7">S7</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>⏱ 6:54</code></td>
+<td>The speaker claims short selling and buying on margin are basically the same thing when a risk-free asset such as cash is available.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-8">S8</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>⏱ 8:43</code></td>
+<td>The speaker claims that maximizing expected return alone leads to putting all money in the single stock with the highest expected value.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-9">S9</a>, <a class="srcref" href="#src-10">S10</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>⏱ 9:55</code></td>
+<td>The speaker claims the growth-optimal portfolio's mean-variance pair need not lie on the Markowitz efficient frontier.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-9">S9</a>, <a class="srcref" href="#src-11">S11</a>, <a class="srcref" href="#src-12">S12</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>⏱ 11:15</code></td>
+<td>The speaker says that over about 20 years Kinark rose by a factor of four and Iroquois by a factor of eight.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>⏱ 11:45</code></td>
+<td>★ The speaker claims that a constant 52-48 rebalancing between the two stocks would have reached the top of the curve, about 70-something times.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>⏱ 12:06</code></td>
+<td>The speaker defines a universal portfolio as one that tracks the best constant-rebalanced portfolio in hindsight, for any price sequence.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>⏱ 14:13</code></td>
+<td>The speaker argues that for compounding assets the geometric mean (maximizing expected log), not the arithmetic mean, governs long-run growth.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-13">S13</a>, <a class="srcref" href="#src-14">S14</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>⏱ 15:38</code></td>
+<td>★ The speaker claims that rebalancing half-half between cash and a stock that doubles or halves with equal probability earns about six percent per period with probability one, though neither asset goes anywhere.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>⏱ 21:29</code></td>
+<td>The speaker states that a portfolio is growth-rate optimal if and only if its expected end-of-period proportions equal its starting proportions.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-15">S15</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>⏱ 23:47</code></td>
+<td>The speaker claims the ratio of any causal investor's wealth to the log-optimal investor's wealth is a non-negative supermartingale, so it converges with probability 1 to a limit whose expectation is at most 1.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-13">S13</a>, <a class="srcref" href="#src-16">S16</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>⏱ 24:10</code></td>
+<td>The speaker claims that, by a maximal inequality he attributes to Kolmogorov, the probability that the supremum of the supermartingale ever exceeds t is at most 1/t.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-17">S17</a>, <a class="srcref" href="#src-18">S18</a>, <a class="srcref" href="#src-19">S19</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>⏱ 26:32</code></td>
+<td>The speaker claims that for an ergodic stock process, wealth grows to infinity at the optimal rate with probability 1, so the nth root of wealth converges to e to the W star.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-13">S13</a>, <a class="srcref" href="#src-16">S16</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>⏱ 28:28</code></td>
+<td>★ The speaker claims the increase in the growth rate of wealth from side information is at most the mutual information, with equality only in a horse-race market where one stock survives each day.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-14">S14</a>, <a class="srcref" href="#src-20">S20</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>⏱ 29:12</code></td>
+<td>The speaker claims that collecting losing horse-race tickets to claim as losses at year end is illegal.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-21">S21</a>, <a class="srcref" href="#src-22">S22</a>, <a class="srcref" href="#src-23">S23</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>⏱ 31:59</code></td>
+<td>The speaker claims Black and Scholes priced options by replicating them with cash and stock, enabling precise option pricing that did not exist before and implying arbitrage at any other price.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-24">S24</a>, <a class="srcref" href="#src-25">S25</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>⏱ 33:40</code></td>
+<td>The speaker claims the Black-Scholes option price is fully compatible with growth-optimal investing, which yields the same critical price.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-26">S26</a>, <a class="srcref" href="#src-27">S27</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>⏱ 34:09</code></td>
+<td>The speaker claims growth optimality can price options even in incomplete markets where no-arbitrage replication fails.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-1">S1</a>, <a class="srcref" href="#src-28">S28</a>, <a class="srcref" href="#src-29">S29</a></td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>⏱ 35:33</code></td>
+<td>The speaker claims that in a horse-race market with m-for-1 fair odds, the growth rate of wealth plus the entropy rate of the process equals the log of the number of horses.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-30">S30</a>, <a class="srcref" href="#src-31">S31</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>⏱ 37:19</code></td>
+<td>The speaker claims that investing in a log-optimal portfolio with a fair randomization wins the one-day 'who ends with more money' game with probability at least one half.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-32">S32</a>, <a class="srcref" href="#src-33">S33</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>⏱ 39:41</code></td>
+<td>★ The speaker claims that in his Kinark/Iroquois example, buy-and-hold yields factors of 4 and 8 while a constant 52%/48% rebalance yields about 75, by profiting from volatility.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>⏱ 42:17</code></td>
+<td>The speaker claims there exists a universal investment scheme that comes within a factor of about square root of n of the best constant-rebalanced portfolio in hindsight, in any market.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-34">S34</a>, <a class="srcref" href="#src-35">S35</a></td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>⏱ 44:35</code></td>
+<td>The speaker claims buying on margin (two units of stock financed by minus one unit of cash) doubles a known market gain, from two to four pennies per dollar.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-36">S36</a>, <a class="srcref" href="#src-37">S37</a></td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>⏱ 46:09</code></td>
+<td>The speaker claims a linear transformation reduces the long-short (leveraged) investment problem to the long-only positive-orthant problem already solved.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a></td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>⏱ 49:24</code></td>
+<td>The speaker claims the universal portfolio applied to that same 13-month period would have returned a wealth factor of 1.1, i.e. made money while the market fell.</td>
+<td><strong class="verdict verdict-unsupported">[Not supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-38">S38</a></td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>⏱ 49:48</code></td>
+<td>The speaker cautions that over most periods the universal portfolio's wealth ends below 1, though still above the hindsight-derived bound.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-3">S3</a>, <a class="srcref" href="#src-35">S35</a></td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>⏱ 51:51</code></td>
+<td>The speaker claims the cost-of-universality constant derived for the general stock market is the same constant Shtarkov found for data compression.</td>
+<td><strong class="verdict verdict-supported">[Supported]</strong></td>
+<td><a class="srcref" href="#src-34">S34</a></td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>⏱ 52:42</code></td>
+<td>The speaker claims the growth-optimal portfolio is also short-run competitively optimal, beating any opponent's wealth with probability at least one half.</td>
+<td><strong class="verdict verdict-partly">[Partly supported]</strong></td>
+<td><a class="srcref" href="#src-15">S15</a>, <a class="srcref" href="#src-39">S39</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Sources</h2>
+<ol>
+<li><a id="src-1"></a><strong>S1</strong> — <a target="_blank" rel="noopener" href="https://stats.lse.ac.uk/kardaras/publications/num_dd.pdf">Kardaras, Obłój &amp; Platen, 'The numéraire property and long-term growth optimality for drawdown-constrained investments', Mathematical Finance 27(1) 2017</a></li>
+<li><a id="src-2"></a><strong>S2</strong> — <a target="_blank" rel="noopener" href="https://ideas.repec.org/r/eee/jfinec/v26y1990i1p29-69.html">Citations of The numeraire portfolio</a></li>
+<li><a id="src-3"></a><strong>S3</strong> — <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/universal_portfolios.pdf">Cover, T. M. (1991) Universal Portfolios, Mathematical Finance 1(1):1-29 (scan)</a></li>
+<li><a id="src-4"></a><strong>S4</strong> — <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Universal_portfolio_algorithm">Universal portfolio algorithm (Wikipedia)</a> †</li>
+<li><a id="src-5"></a><strong>S5</strong> — <a target="_blank" rel="noopener" href="https://ideas.repec.org/a/bla/mathfi/v1y1991i1p1-29.html">Universal Portfolios, Mathematical Finance 1(1):1-29 (IDEAS/RePEc record)</a> †</li>
+<li><a id="src-6"></a><strong>S6</strong> — <a target="_blank" rel="noopener" href="https://www.icst.pku.edu.cn/mipl/docs/ziv_lempel_1978_variable-rate.pdf">Ziv &amp; Lempel (1978), Compression of individual sequences via variable-rate coding, IEEE Trans. Inf. Theory 24(5)</a> †</li>
+<li><a id="src-7"></a><strong>S7</strong> — <a target="_blank" rel="noopener" href="https://www-leland.stanford.edu/class/ee376a/files/EE376C_lecture_LZ.pdf">Stanford EE376C lecture notes, Lempel-Ziv Compression (Theorem 1.5.1)</a></li>
+<li><a id="src-8"></a><strong>S8</strong> — <a target="_blank" rel="noopener" href="https://bookdown.org/compfinezbook/introcompfinr/Portfolio-Theory-with.html">13.2 Portfolio Theory with Short Sales Constraints in a Simplified Setting</a></li>
+<li><a id="src-9"></a><strong>S9</strong> — <a target="_blank" rel="noopener" href="https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf">MacLean, Thorp, Ziemba, Good and bad properties of the Kelly criterion</a></li>
+<li><a id="src-10"></a><strong>S10</strong> — <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Kelly_criterion">Kelly criterion - Wikipedia</a></li>
+<li><a id="src-11"></a><strong>S11</strong> — <a target="_blank" rel="noopener" href="https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/capital-growth-and-the-meanvariance-approach-to-portfolio-selection/EB573F0484C14534855770F2FC7D1EED">Capital Growth and the Mean-Variance Approach to Portfolio Selection</a></li>
+<li><a id="src-12"></a><strong>S12</strong> — <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/0712.2771">Laureti, Medo &amp; Zhang, 'Analysis of Kelly-optimal portfolios'</a> †</li>
+<li><a id="src-13"></a><strong>S13</strong> — <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/paper82.pdf">Algoet &amp; Cover (1988). Asymptotic Optimality and Asymptotic Equipartition Properties of Log-Optimum Investment. Annals of Probability 16(2):876-898</a></li>
+<li><a id="src-14"></a><strong>S14</strong> — <a target="_blank" rel="noopener" href="https://homepage.sns.it/marmi/esameIUE/kelly.pdf">Kelly, J. L. (1956). A New Interpretation of Information Rate. Bell System Technical Journal</a> †</li>
+<li><a id="src-15"></a><strong>S15</strong> — <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/paper84.pdf">Bell &amp; Cover, 'Game-Theoretic Optimal Portfolios', Management Science 34(6) 1988</a></li>
+<li><a id="src-16"></a><strong>S16</strong> — <a target="_blank" rel="noopener" href="https://projecteuclid.org/euclid.aop/1176991793">Project Euclid record for Algoet &amp; Cover (1988)</a> †</li>
+<li><a id="src-17"></a><strong>S17</strong> — <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Ville%27s_inequality">Ville's inequality - Wikipedia</a></li>
+<li><a id="src-18"></a><strong>S18</strong> — <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Kolmogorov_inequality">Kolmogorov inequality - Wikipedia</a> †</li>
+<li><a id="src-19"></a><strong>S19</strong> — <a target="_blank" rel="noopener" href="https://www.stat.cmu.edu/~aramdas/martingales18/L2-martingales.pdf">Ramdas, CMU lecture notes L2 - martingales</a> †</li>
+<li><a id="src-20"></a><strong>S20</strong> — <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/transIT/1097barr.pdf">Barron &amp; Cover (1988). A Bound on the Financial Value of Information. IEEE Trans. Inf. Theory 34(5):1097-1100</a></li>
+<li><a id="src-21"></a><strong>S21</strong> — <a target="_blank" rel="noopener" href="https://www.irs.gov/node/68146">Topic no. 419, Gambling income and losses</a></li>
+<li><a id="src-22"></a><strong>S22</strong> — <a target="_blank" rel="noopener" href="https://dontmesswithtaxes.com/buying-or-renting-losing-lottery-tickets-is-bad-gambling-tax-bet/">Don't bet on fooling IRS with bought losing lottery tickets</a> †</li>
+<li><a id="src-23"></a><strong>S23</strong> — <a target="_blank" rel="noopener" href="https://www.lotteryusa.com/news/the-losing-lottery-ticket-tax-scam">The losing lottery ticket tax scam (LotteryUSA)</a> †</li>
+<li><a id="src-24"></a><strong>S24</strong> — <a target="_blank" rel="noopener" href="https://www.cs.princeton.edu/courses/archive/fall09/cos323/papers/black_scholes73.pdf">Black &amp; Scholes, 'The Pricing of Options and Corporate Liabilities', JPE 81(3):637-654 (1973)</a></li>
+<li><a id="src-25"></a><strong>S25</strong> — <a target="_blank" rel="noopener" href="https://macroption.com/black-scholes-history">Macroption, 'Black-Scholes Model History and Key Papers'</a> †</li>
+<li><a id="src-26"></a><strong>S26</strong> — <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1801.07044">Rudd, McWalter, Kienitz &amp; Platen (2018) Quantization Under the Real-world Measure, arXiv:1801.07044, Sections 1-2</a></li>
+<li><a id="src-27"></a><strong>S27</strong> — <a target="_blank" rel="noopener" href="https://econbiz.de/Record/the-numeraire-portfolio-long-john/10005477816">Long, J. B. (1990) The numeraire portfolio, Journal of Financial Economics 26(1):29-69 (EconBiz record)</a> †</li>
+<li><a id="src-28"></a><strong>S28</strong> — <a target="_blank" rel="noopener" href="https://www.fields.utoronto.ca/programs/scientific/09-10/finance/courses/platennotes.pdf">Platen - A Benchmark Approach to Quantitative Finance (Fields Institute lecture notes)</a></li>
+<li><a id="src-29"></a><strong>S29</strong> — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.16264">(2506.16264) Pricing under the Benchmark Approach</a></li>
+<li><a id="src-30"></a><strong>S30</strong> — <a target="_blank" rel="noopener" href="https://matthewroughan.netlify.app/notes/informationtheory/files/lecture17.pdf">Tune, Information Theory and Networks Lecture 17: Gambling with Side Information (follows Cover &amp; Thomas ch. 6)</a></li>
+<li><a id="src-31"></a><strong>S31</strong> — <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Gambling_and_information_theory">Gambling and information theory (Wikipedia, citing Cover &amp; Thomas ch. 6)</a> †</li>
+<li><a id="src-32"></a><strong>S32</strong> — <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2609.35714">Ramdas, A. (2026). Competitive optimality in testing by betting via Bell-Cover randomization. arXiv:2609.35714</a></li>
+<li><a id="src-33"></a><strong>S33</strong> — <a target="_blank" rel="noopener" href="https://ideas.repec.org/h/wsi/wschap/9789814293501_0012.html">Bell &amp; Cover (1980). Competitive Optimality of Logarithmic Investment. Mathematics of Operations Research 5(2):161-166</a> †</li>
+<li><a id="src-34"></a><strong>S34</strong> — <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/hindsight.pdf">Ordentlich &amp; Cover, 'The Cost of Achieving the Best Portfolio in Hindsight', Math. Oper. Res. 23(4) 1998 (preprint)</a></li>
+<li><a id="src-35"></a><strong>S35</strong> — <a target="_blank" rel="noopener" href="https://isl.stanford.edu/~cover/papers/transIT/0348cove.pdf">Cover &amp; Ordentlich, 'Universal Portfolios with Side Information', IEEE Trans. IT 42(2) 1996</a></li>
+<li><a id="src-36"></a><strong>S36</strong> — <a target="_blank" rel="noopener" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/leveraged-investing-strategies-know-risks-using-these-advanced-investment-tools">SEC Investor Bulletin: Leveraged Investing Strategies - Know the Risks</a> †</li>
+<li><a id="src-37"></a><strong>S37</strong> — <a target="_blank" rel="noopener" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-interested-margin-understand-interest">SEC Investor Bulletin: Interested in Margin? Understand Interest</a> †</li>
+<li><a id="src-38"></a><strong>S38</strong> — <a target="_blank" rel="noopener" href="https://minghsiehece.usc.edu/?p=1148">USC listing: Cover, The Natural Mathematics that Arise in Investment and Information Theory (Oct 2008)</a> †</li>
+<li><a id="src-39"></a><strong>S39</strong> — <a target="_blank" rel="noopener" href="https://katalog.lib.cas.cz/KNAV/EdsRecord/edsjsr,edsjsr.3689147">Bell &amp; Cover, 'Competitive Optimality of Logarithmic Investment', Math. Oper. Res. 5(2):161-166 (1980) (catalog record)</a> †</li>
+</ol>
+<p>† The page could not be opened by an automated check; the reference comes from search results or the checker's notes.</p>
+<p><a target="_blank" rel="noopener" href="https://x.com/RamSingh_369/status/2127373641474285592?a=H">Watch the original</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://x.com/RamSingh_369/status/2127373641474285592?a=H" target="_blank" rel="noopener">Thomas M. Cover - A Stanford professor took two average stocks, rebalanced them daily, ...</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
