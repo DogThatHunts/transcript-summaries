@@ -59,8 +59,15 @@ const PUBLISHER_ORDER = [
 function mergeWithdrawingIntoPublishing(counts) {
   const merged = { ...counts };
   merged.publishing = (merged.publishing || 0) + (merged.withdrawing || 0) + (merged.withdraw || 0);
+  // super-publish (deep summary) states, 2026-12-01: a live deep post is Completed; a request or a build waiting
+  // for review is Pending.
+  merged.published = (merged.published || 0) + (merged["super-published"] || 0);
+  merged.publish = (merged.publish || 0) + (merged["super-publish"] || 0) + (merged["super-review"] || 0);
   delete merged.withdrawing;
   delete merged.withdraw;
+  delete merged["super-published"];
+  delete merged["super-publish"];
+  delete merged["super-review"];
   return merged;
 }
 
