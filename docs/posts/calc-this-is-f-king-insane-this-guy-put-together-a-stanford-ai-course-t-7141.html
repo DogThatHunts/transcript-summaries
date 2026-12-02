@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Calc - this is f**king insane   this guy put together a Stanford AI course t...</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Calc - this is f**king insane   this guy put together a Stanford AI course t...</h1>
+        <p class="hero-subtitle">A Stanford lecture breaks down how large language models are trained, from tokenization and scaling laws to post-training alignment and system optimization.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+
+        <article class="content">
+<h2>Overview</h2>
+<p>The speaker delivers a comprehensive lecture on building large language models (LLMs), covering the full pipeline from pre-training through post-training alignment and systems optimization. The talk emphasizes that while academia focuses on architecture, industry success depends primarily on data, evaluation, and systems. The speaker notes they will skip transformer architecture details, having covered them previously, and instead focus on the four practical pillars: training loss and algorithm, data, evaluation, and systems.</p>
+<h2>Pre-training fundamentals</h2>
+<h3>Language modeling task</h3>
+<ul>
+<li>LLMs model probability distributions over token sequences: P(X₁...Xₗ)</li>
+<li>Autoregressive models decompose this via chain rule: product of P(next token | context)</li>
+<li>This enables generation but requires sequential sampling (a for loop), making longer outputs slower</li>
+<li>Training uses cross-entropy loss to maximize likelihood of the true next token</li>
+<li>Minimizing cross-entropy equals maximizing log-likelihood of the training text</li>
+</ul>
+<h3>Tokenization</h3>
+<ul>
+<li>Tokenizers convert text into subword units, balancing vocabulary size and sequence length</li>
+<li>Byte-pair encoding (BPE) iteratively merges frequent character pairs into new tokens</li>
+<li>Example: "tokenizer" splits into "token" + "izer"</li>
+<li>Tokens are unique IDs; polysemous words like "bank" share one token — the transformer disambiguates via context</li>
+<li>During inference, the tokenizer always selects the longest matching token</li>
+<li>Drawbacks: poor handling of numbers (math reasoning) and code indentation; future architectures may move to character/byte-level tokenization</li>
+</ul>
+<h3>Evaluation</h3>
+<ul>
+<li><strong>Perplexity</strong>: exponentiated average per-token loss; interpretable as "how many tokens the model hesitates between"</li>
+<li>Improved from ~70 (2017) to &lt;10 (2023) on standard datasets</li>
+<li>Limited by tokenizer dependence; still used internally during development</li>
+<li><strong>Benchmark suites</strong>: HELM (Stanford) and HuggingFace Open LLM Leaderboard aggregate multiple NLP tasks</li>
+<li><strong>MMLU</strong>: multiple-choice questions across domains (medicine, physics, astronomy)</li>
+<li>Evaluation via likelihood of answer choices or constrained generation</li>
+<li>Major inconsistency: different evaluation methods yield vastly different scores (e.g., LLaMA 65B: 63.7 vs 48.8)</li>
+<li><strong>Train-test contamination</strong>: test sets may leak into training data; detection methods include checking if models prefer original test order over shuffled</li>
+<li><strong>Open-ended evaluation</strong>: remains unsolved; discussed further in post-training section</li>
+</ul>
+<h2>Data curation</h2>
+<h3>Pipeline from raw Web to Training corpus</h3>
+<ol>
+<li><strong>Web crawl</strong>: Common Crawl provides ~250B pages (~1 PB raw)</li>
+<li><strong>HTML extraction</strong>: parse content, handle math, remove boilerplate (headers/footers)</li>
+<li><strong>Filter undesirable content</strong>: NSFW, harmful, PII via blocklists and classifiers</li>
+<li><strong>Deduplication</strong>: exact and near-duplicate removal at massive scale</li>
+<li><strong>Heuristic filtering</strong>: rule-based quality signals (token distribution, word length, document length)</li>
+<li><strong>Model-based filtering</strong>: train classifier to prefer Wikipedia-referenced domains</li>
+<li><strong>Domain classification &amp; reweighting</strong>: upweight code and books (improves reasoning); downweight entertainment</li>
+<li><strong>Final high-quality phase</strong>: overfit on Wikipedia and human-curated data with decayed learning rate</li>
+</ol>
+<h3>Scale and secrecy</h3>
+<ul>
+<li>Academic benchmarks: ~150B tokens (Pile) → 15T tokens (current largest)</li>
+<li>LLaMA 2: 2T tokens; LLaMA 3: 15T tokens; GPT-4: ~13T (estimated)</li>
+<li>Data pipelines are competitive secrets; copyright liability discourages transparency</li>
+<li>Open research questions: efficient processing, domain balancing, synthetic data, multimodal integration</li>
+</ul>
+<h2>Scaling laws</h2>
+<h3>Core finding</h3>
+<ul>
+<li>Test loss decreases predictably (power law) with compute, parameters, and data — no overfitting observed</li>
+<li>Enables extrapolation: tune hyperparameters on small models, predict optimal large-model configuration</li>
+<li>Example: compare Transformer vs LSTM scaling curves to choose architecture before full training</li>
+</ul>
+<h3>Chinchilla optimal allocation</h3>
+<ul>
+<li>For compute-optimal training: <strong>20 tokens per parameter</strong></li>
+<li>For inference-optimal (production): <strong>~150 tokens per parameter</strong> (smaller models cheaper to serve)</li>
+<li>LLaMA 3 405B: 15.6T tokens → ~38.5 tokens/param (near training-optimal)</li>
+</ul>
+<h3>Back-of-the-Envelope: LLaMA 3 405B Cost</h3>
+<ul>
+<li>Compute: 3.8×10²⁵ FLOPs (6 × params × tokens)</li>
+<li>Hardware: 16,000 H100s for ~70 days (26–30M GPU-hours)</li>
+<li>Cost: ~$52M GPU rental ($2/hr) + ~$25M salaries (50 people) ≈ <strong>$75M total</strong></li>
+<li>Carbon: ~4,000 tons CO₂e (~2,000 JFK↔London flights)</li>
+<li>Next generation: ~10× compute scaling per generation</li>
+</ul>
+<h2>Post-Training: making AI assistants</h2>
+<h3>Problem</h3>
+<ul>
+<li>Pre-trained LLMs model internet text continuation, not instruction following</li>
+<li>Example: GPT-3 completes "Explain moon landing to a 6-year-old" with another question, not an answer</li>
+</ul>
+<h3>Supervised fine-tuning (SFT)</h3>
+<ul>
+<li>Fine-tune on human-written (prompt, response) pairs using same language modeling loss</li>
+<li><strong>Key insight</strong>: very little data needed (2K–32K examples); model already knows facts — SFT only teaches <em>format</em></li>
+<li><strong>Synthetic data</strong>: Alpaca used text-davinci-003 to expand 175 human examples → 52K; fine-tuned LLaMA-7B</li>
+<li>Human-in-the-loop + LLM editing (active learning) may scale better than pure synthetic generation</li>
+</ul>
+<h3>Reinforcement learning from Human feedback (RLHF)</h3>
+<ul>
+<li><strong>SFT limitation</strong>: behavioral cloning caps at human performance; may cause hallucination (model learns to fabricate plausible but unknown references); expensive human writing</li>
+<li><strong>RLHF pipeline</strong>:
+  1. Generate multiple responses per prompt
+  2. Humans rank outputs
+  3. Train <strong>reward model</strong> (Bradley-Terry) to predict preference logits
+  4. Optimize policy via <strong>PPO</strong> to maximize reward with KL regularization</li>
+<li><strong>PPO challenges</strong>: complex implementation (clipping, rollouts, outer loops); messy in practice</li>
+</ul>
+<h3>Direct preference optimization (DPO)</h3>
+<ul>
+<li><strong>Simplification</strong>: skip reward model + RL; directly maximize P(preferred) / P(dispreferred) via classification-style loss</li>
+<li>Mathematically equivalent to PPO optimum under assumptions; much simpler; now standard in open source and industry</li>
+<li>Performance: SFT helps; RLHF/DPO matches or exceeds human reference quality</li>
+</ul>
+<h3>Preference Data collection</h3>
+<ul>
+<li>Human labeling: slow, expensive ($300/1K examples), low agreement (66%), biased toward length/form over correctness</li>
+<li><strong>LLM-as-judge</strong>: cheaper (50×), higher agreement with human mode, lower variance — now standard</li>
+<li>RLHF amplifies length bias: models become verbose; causal inference regression controls for this</li>
+</ul>
+<h3>Evaluation of aligned models</h3>
+<ul>
+<li>Perplexity invalid: PPO models collapse to near-deterministic policies</li>
+<li><strong>Chatbot Arena</strong>: blind A/B tests with real users; gold standard but slow, expensive, tech-skewed</li>
+<li><strong>LLM-as-judge (AlpacaEval)</strong>: GPT-4 rates model outputs; 98% correlation with Chatbot Arena; &lt;$10, &lt;3 min</li>
+<li>Length bias remains; controlled via regression adjustment</li>
+</ul>
+<h2>Systems optimization (brief)</h2>
+<h3>GPU fundamentals</h3>
+<ul>
+<li>Optimized for throughput (many cores/SMs), not latency</li>
+<li>Fast matrix multiplication; other ops are 10× slower</li>
+<li>Compute improves faster than memory/communication → GPUs often idle without optimization</li>
+<li>Memory hierarchy: closer to cores = faster but smaller</li>
+</ul>
+<h3>Key metric: model FLOP utilization (MFU)</h3>
+<ul>
+<li>Observed throughput / theoretical peak</li>
+<li>50% is excellent (LLaMA achieved ~45%)</li>
+</ul>
+<h3>Low precision (mixed precision)</h3>
+<ul>
+<li>Compute in 16-bit (bfloat16/FP16); store weights in 32-bit</li>
+<li>Cuts communication, memory, and compute cost; noise from SGD makes precision loss negligible</li>
+</ul>
+<h3>Operator fusion</h3>
+<ul>
+<li>Naive PyTorch: each op reads/writes global memory (DRAM ↔ compute)</li>
+<li>Fused kernels: load once, compute entire subgraph, write back once</li>
+<li>Critical for reducing memory bandwidth pressure</li>
+</ul>
+<p>Source: <a target="_blank" rel="noopener" href="https://x.com/calc_guy/status/2127999990215651679?a">Calc - this is f**king insane   this guy put together a Stanford AI course t...</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://x.com/calc_guy/status/2127999990215651679?a" target="_blank" rel="noopener">Calc - this is f**king insane   this guy put together a Stanford AI course t...</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
