@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Solen - Holy F*ck, this is absolutely insane... Andrej Karpathy:  &quot;Prompting ...</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Solen - Holy F*ck, this is absolutely insane... Andrej Karpathy:  &quot;Prompting ...</h1>
+        <p class="hero-subtitle">Andrej Karpathy walks through how large language models work, which tools to use for coding, research, and multimodal tasks, and how to pick the right model tier for your workflow.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+
+        <article class="content">
+<h2>Introduction</h2>
+<p>Andrej Karpathy frames a chat session as a one-dimensional token stream — the context window — that both user and model write into. The model itself is a self-contained “zip file” (roughly one terabyte, ~1 trillion parameters) produced in two stages: pre-training compresses the internet into probabilistic knowledge, and post-training shapes an assistant persona via human-curated conversations. Because pre-training is expensive and infrequent, the model’s knowledge cuts off months before deployment; recent facts must be supplied through tools.</p>
+<h2>Model tiers and pricing</h2>
+<ul>
+<li><strong>Free tier</strong> (ChatGPT): typically GPT-4o mini — smaller, less creative, more hallucinations.</li>
+<li><strong>Plus ($20/mo)</strong>: 80 messages per 3 hours on the flagship GPT-4o.</li>
+<li><strong>Pro ($200/mo)</strong>: unlimited GPT-4o plus advanced features (Deep Research, Advanced Voice).</li>
+<li>Other providers (Anthropic Claude, Google Gemini, xAI Grok) follow similar tiered access; Karpathy subscribes to several and treats them as an “LLM council” for cross-checking answers.</li>
+</ul>
+<h2>Thinking (reasoning) models</h2>
+<p>Reinforcement-learning post-training adds an optional “thinking bubble.” Models such as OpenAI o1, o3-mini, o3-mini-high, o1-pro, and DeepSeek-R1 emit long chains of thought before answering, boosting accuracy on hard math, coding, and reasoning tasks at the cost of latency (minutes). Karpathy demonstrates a gradient-check bug that GPT-4o missed but o1-pro, Claude 3.5 Sonnet, Gemini, Grok 3, and DeepSeek-R1 all solved. He advises trying fast non-thinking models first, then switching to a thinking model when needed.</p>
+<h2>Tool use: internet search</h2>
+<p>A special token lets the model request a web search; the application fetches pages, injects their text into the context window, and the model answers with citations. This solves the knowledge-cutoff problem (e.g., White Lotus season-3 release dates). Availability varies: ChatGPT and Perplexity integrate search natively; Claude currently lacks it; Gemini 2.0 Flash has it but 2.0 Pro Experimental does not. Karpathy uses Perplexity for queries that are recent, niche, or time-sensitive (market hours, travel advisories, stock moves, product specs).</p>
+<h2>Deep research</h2>
+<p>Deep Research (ChatGPT Pro, ~$200/mo) combines search, reasoning, and long-horizon execution (10–30 minutes) to produce cited reports. Karpathy shows a CA-AKG supplement investigation; ChatGPT’s report was the most thorough, Perplexity and Grok shorter. He stresses treating output as a first draft — verify citations before trusting conclusions. Other examples: browser privacy comparison (Brave vs. Arc), mouse longevity studies, LLM-lab funding tables (noted omissions like xAI).</p>
+<h2>File upload and reading with llms</h2>
+<p>Uploading PDFs or pasting text loads documents into the context window. Karpathy uses this to:
+- Summarize and query technical papers (e.g., Evo 2 genomics model).
+- Read books chapter-by-chapter (Adam Smith’s <em>Wealth of Nations</em>), asking clarifying questions as he goes.
+He notes the workflow is still clunky (manual copy-paste) and wishes for a highlight-and-ask interface.</p>
+<h2>Python interpreter / advanced data analysis</h2>
+<p>ChatGPT can emit Python code, execute it in a sandbox, and return results. This enables precise calculation, plotting, and data analysis. Karpathy plots OpenAI valuations, fits a trend line, and catches a hallucinated extrapolation (1.7 T vs. 20 T). He warns the model makes silent assumptions (e.g., imputing 2015 valuation) and can misreport numbers — treat it as a junior analyst whose code you must review.</p>
+<h2>Claude artifacts</h2>
+<p>Claude’s Artifacts render React components inline, letting the model build interactive apps (flashcard tester, Mermaid diagrams). Karpathy finds diagram generation especially useful for visualizing book chapters or code structure. No backend persists; apps run locally in the browser.</p>
+<h2>Professional coding: cursor and vibe coding</h2>
+<p>For daily development Karpathy uses Cursor (VS Code fork) which calls Anthropic’s API with full repository context. Features:
+- <strong>Composer (Cmd-I)</strong>: autonomous multi-file agent that writes, runs, and iterates code.
+- <strong>Vibe coding</strong>: high-level instructions (“add confetti on win”, “add victory sound”) while the agent handles implementation details.
+- Fallback to manual editing always available.</p>
+<h2>Multimodal interaction</h2>
+<h3>Speech (fake vs. true audio)</h3>
+<ul>
+<li><strong>Fake audio</strong>: system-wide speech-to-text (Super Whisper, Whisper Flow) + model text response + optional text-to-speech. Karpathy uses this for ~50 % of desktop queries, ~80 % on mobile.</li>
+<li><strong>True audio (Advanced Voice)</strong>: native audio-token modeling (Omni models). Handles tone, accents, speed, storytelling, and limited sound effects. ChatGPT’s version is “cagey” (many refusals); Grok offers unfiltered personalities (romantic, unhinged, conspiracy, sexy).</li>
+</ul>
+<h3>Notebooklm podcasts</h3>
+<p>Google’s NotebookLM ingests uploaded sources and generates a two-host deep-dive podcast (customizable, interactive). Karpathy uses it for niche topics during walks/drives; published a sample season “Histories of Mysteries” on Spotify.</p>
+<h3>Video input</h3>
+<p>Advanced Voice on mobile can stream camera frames (likely sampled images) and answer questions about objects, books, CO₂ monitors, maps in real time. Karpathy sees it as a natural interface for non-technical users.</p>
+<h3>Image input</h3>
+<p>Upload screenshots/photos for OCR and reasoning: nutrition labels, blood-test PDFs, math expressions, toothpaste ingredients, memes. Karpathy verifies transcriptions before trusting analysis; notes medical data should still be reviewed by a professional.</p>
+<h3>Image output (DALL·E 3 / Ideogram)</h3>
+<p>Text prompts generate images via a separate diffusion model. Karpathy uses Ideogram for YouTube thumbnails/icons; notes DALL·E 3 works by writing a caption that a downstream image model renders.</p>
+<h3>Video generation</h3>
+<p>Rapidly evolving (Sora, Veo 2, etc.); Karpathy does not use heavily but notes quality is approaching photorealism.</p>
+<h2>Quality-of-life features</h2>
+<ul>
+<li><strong>Memory</strong>: ChatGPT stores user facts/preferences in a persistent bank prepended to every conversation; editable and deletable.</li>
+<li><strong>Custom instructions</strong>: Global persona tweaks (tone, verbosity, language formality).</li>
+<li><strong>Custom GPTs</strong>: Saved few-shot prompts for recurring tasks (Korean vocabulary extractor, detailed translator, OCR+translate from video subtitles). Karpathy emphasizes few-shot examples over zero-shot descriptions for reliability.</li>
+</ul>
+<h2>Summary checklist</h2>
+<p>When choosing an LLM app, consider:
+1. <strong>Model size/tier</strong> — larger = more knowledge, creativity, fewer hallucinations.
+2. <strong>Reasoning models</strong> — enable for hard math/code/reasoning; skip for simple queries.
+3. <strong>Tool access</strong> — internet search, Python interpreter, file upload, code execution (Advanced Data Analysis, Artifacts, Cursor).
+4. <strong>Multimodal maturity</strong> — true audio (Omni), video input, image I/O, video generation.
+5. <strong>Platform parity</strong> — features often differ between web and mobile.
+6. <strong>Personalization</strong> — memory, custom instructions, custom GPTs.</p>
+<p>Karpathy concludes the ecosystem is a “zoo” but ChatGPT remains the most feature-rich default; supplement with Perplexity (search), Claude (Artifacts), Grok (unfiltered voice), Cursor (pro coding) as needed.</p>
+<p>Source: <a target="_blank" rel="noopener" href="https://x.com/solenlive/status/2127864524455989617?a=">Solen - Holy F*ck, this is absolutely insane... Andrej Karpathy:  "Prompting ...</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://x.com/solenlive/status/2127864524455989617?a=" target="_blank" rel="noopener">Solen - Holy F*ck, this is absolutely insane... Andrej Karpathy:  &quot;Prompting ...</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
