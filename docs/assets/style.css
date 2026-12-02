@@ -478,5 +478,5 @@ body {
 }
 .verdict-supported   { background: #d9f2dd; border-color: #a9dcb2; }   /* light green */
 .verdict-partly      { background: #ffe1c2; border-color: #f5b77a; }   /* orange */
-.verdict-unsupported,
-.verdict-opinion     { background: #fbd9e4; border-color: #f0a9c0; }   /* pink */
+.verdict-unsupported { background: #fbd9e4; border-color: #f0a9c0; }   /* pink */
+.verdict-opinion     { background: #d6ebfa; border-color: #a3cdee; }   /* light blue (user, 2026-12-02) */
