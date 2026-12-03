@@ -59,16 +59,36 @@ const PUBLISHER_ORDER = [
 function mergeWithdrawingIntoPublishing(counts) {
   const merged = { ...counts };
   merged.publishing = (merged.publishing || 0) + (merged.withdrawing || 0) + (merged.withdraw || 0);
-  // super-publish (deep summary) states, 2026-12-01: a live deep post is Completed; a request or a build waiting
-  // for review is Pending.
-  merged.published = (merged.published || 0) + (merged["super-published"] || 0);
-  merged.publish = (merged.publish || 0) + (merged["super-publish"] || 0) + (merged["super-review"] || 0);
   delete merged.withdrawing;
   delete merged.withdraw;
-  delete merged["super-published"];
-  delete merged["super-publish"];
-  delete merged["super-review"];
   return merged;
+}
+
+// Super-publish (SUPER_PUBLISH_PLAN_2026-11-30.md) shares column Z with the
+// ordinary publisher, so its states arrive in the same `publisher` counts.
+// Split them into their own five-tile group (user, 2026-12-03):
+// "super-publish" = requested, not built yet; "super-review" = built, waiting
+// for the user's review; "super-published" = live. Super-publish has no
+// failed state, and "withdrawn" is shared with ordinary posts (the counts
+// can't tell them apart), so Skipped/Failed read 0 here. A super row the user
+// approved sits in plain "publish" until the next publisher run and counts
+// under Published > Pending for that short window.
+const SUPERPUB_ORDER = [
+  ["super-publish", "Pending", "neutral"],
+  ["super-review", "Processing", "neutral"],
+  ["super-published", "Completed", "good"],
+  ["super-skipped", "Skipped", "warning"],
+  ["super-failed", "Failed", "critical"],
+];
+const SUPERPUB_KEYS = new Set(SUPERPUB_ORDER.map(([key]) => key));
+
+function splitSuperPublish(counts) {
+  const publisher = {};
+  const superpub = {};
+  for (const [key, n] of Object.entries(counts || {})) {
+    (SUPERPUB_KEYS.has(key) ? superpub : publisher)[key] = n;
+  }
+  return { publisher, superpub };
 }
 
 function renderTiles(container, counts, order, badges) {
@@ -307,7 +327,9 @@ async function refresh() {
 
     renderTiles(document.getElementById("transcriber-tiles"), data.transcriber || {}, TRANSCRIBER_ORDER);
     renderTiles(document.getElementById("summarizer-tiles"), mergeEmptyAndRevisitIntoPending(data.summarizer || {}), SUMMARIZER_ORDER, summarizerBadges);
-    renderTiles(document.getElementById("publisher-tiles"), mergeWithdrawingIntoPublishing(data.publisher || {}), PUBLISHER_ORDER);
+    const pub = splitSuperPublish(data.publisher);
+    renderTiles(document.getElementById("publisher-tiles"), mergeWithdrawingIntoPublishing(pub.publisher), PUBLISHER_ORDER);
+    renderTiles(document.getElementById("superpub-tiles"), pub.superpub, SUPERPUB_ORDER);
     renderLaneSilos(data.lanes || []);
 
     const hist = recordHistory(data);
