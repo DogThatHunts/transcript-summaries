@@ -61,6 +61,9 @@ function mergeWithdrawingIntoPublishing(counts) {
   merged.publishing = (merged.publishing || 0) + (merged.withdrawing || 0) + (merged.withdraw || 0);
   delete merged.withdrawing;
   delete merged.withdraw;
+  // "merged" (a row folded into another post) is not a publishing state a
+  // viewer needs to see; hidden rather than shown as a stray tile (user, 2026-12-06).
+  delete merged.merged;
   return merged;
 }
 
