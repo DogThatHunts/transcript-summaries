@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>43 Github repos you can turn into an AI-powered service</title>
+    <meta name="description" content="conversation">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Conversation</div>
+        <h1>43 Github repos you can turn into an AI-powered service</h1>
+        <p class="hero-subtitle">A walkthrough of 43 free GitHub repos that can be turned into sellable AI services, complete with pricing, target customers, and lead‑generation tactics.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+
+        <article class="content">
+<style>
+/* row 8431: wide page so the five-column repo tables stay readable; prose keeps a reading width */
+.container{max-width:1400px}
+.content>p,.content>ul,.content>ol,.content>h2,.content>h3{max-width:780px}
+.content table{table-layout:fixed;font-size:0.86rem;line-height:1.5}
+.content th,.content td{vertical-align:top;padding:10px 12px;overflow-wrap:anywhere}
+.content th:nth-child(1){width:21%}.content th:nth-child(2){width:23%}.content th:nth-child(3){width:19%}
+.content th:nth-child(4){width:16%}.content th:nth-child(5){width:21%}
+.content td:first-child a{font-size:0.8rem}
+@media (max-width:1000px){.content table{display:block;overflow-x:auto;table-layout:auto}.content th,.content td{min-width:190px}}
+</style>
+
+<h2>Summary</h2>
+<p>The episode presents a massive catalog of 43 open-source GitHub repositories that can be packaged as AI-powered services (44 offers in all: Browser Use is used twice). The host explains a repeatable business model: use the repo as the technical backbone, have Claude Code run the setup, sell the <em>outcome</em> (e.g., price-watch alerts, multilingual video dubbing, automated invoicing), charge a modest setup fee plus a low-cost monthly retainer, and acquire clients with the people-search tool <strong>Treg.to</strong>. Throughout, the focus is on concrete pricing, target verticals (e-commerce, local services, SaaS, real-estate, etc.), and quick-win lead magnets such as free demos or data snapshots.</p>
+<h2>Five key insights</h2>
+<ul>
+<li><strong>Outcome-first selling</strong> – clients care about the result (price monitoring, faster lead response, document digitisation) not the underlying AI tech; mention "AI" or "GitHub" and buyers tune out.</li>
+<li><strong>Low-cost infrastructure</strong> – most repos run on a $5–$40/month server, or cost nothing because the client pays for the Claude seats or model usage, keeping margins high.</li>
+<li><strong>Treg.to as a lead engine</strong> – the speaker relies on Treg’s pay-per-result people search (connected to Claude, drawing on 60+ data providers) to pull verified contacts from Google Maps, job boards, tech-stack filters and social platforms, avoiding Apollo/Hunter-style subscriptions.</li>
+<li><strong>Modular pricing</strong> – a typical structure is a $500-$2,500 one-time setup fee plus $100-$500 per month; a few offers are per-unit (listing sets, CAD parts, listing packs) or a $999 one-time assessment, and the speaker calls every price deliberately conservative.</li>
+<li><strong>Free playbook</strong> – a downloadable “GitHub repo offer vault” contains all 44 offers, who buys each, pricing, copy-paste prompts for lead lists, and cold-email scripts, so a listener can pick one offer tonight and pitch it tomorrow.</li>
+</ul>
+<h2>Thematic sections</h2>
+<h3>How every offer works</h3>
+<ul>
+<li><strong>The model:</strong> pick a free repo → Claude Code sets it up and runs it on a cheap server (or the client's machine) → sell the outcome as setup fee + monthly retainer.</li>
+<li><strong>Leads:</strong> use Treg inside Claude to filter by industry, headcount, tech stack, review count, job postings (a company hiring for the role the service replaces is the strongest signal) and job title, then pull verified emails.</li>
+<li><strong>Lead with value:</strong> every pitch opens with a proof built for that prospect – a free sample deliverable, a mystery-shop result, or a pointed question (“which of your last three mailers made money?”).</li>
+<li><strong>Assessments as a front door:</strong> if a prospect bites on any offer, pivot to a $999 paid AI assessment of the whole business; the speaker says he has sold 25 of them in 2026.</li>
+</ul>
+<p>The 44 offers below are grouped by theme; each repo's GitHub link (from the episode description) sits under its name. Prices and revenue examples are the speaker's.</p>
+<h3>1. Assessments &amp; audits (front-end offers)</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenSEO</strong> – self-hosted SEMrush alternative (rankings, backlinks, site &amp; Google Business Profile audits, AI-search visibility)<br><a target="_blank" rel="noopener" href="https://github.com/every-app/open-seo">every-app/open-seo</a></td>
+<td>Audit, then a monthly two-page scorecard: 30 keyword rankings, Google clicks, top 3 competitors, GBP audit, 3 recommended fixes</td>
+<td>Local service firms already paying for SEO or ads without good reporting: dentists, law firms, HVAC, med spas (5–30 staff, metro areas)</td>
+<td>$499 audit + $199/mo; ~$10/mo hosting. The speaker's pick for beginners</td>
+<td>Run each domain through OpenSEO before emailing; send the three worst findings with numbers</td>
+</tr>
+<tr>
+<td><strong>Security Audit Skill</strong> (Cloudflare) – turns Claude Code into a six-phase security auditor with verified findings<br><a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">cloudflare/security-audit-skill</a></td>
+<td>Plain-English report of every confirmed hole in an AI-built app, plus fixes – exposed keys and open databases found before a hacker does</td>
+<td>Non-technical founders with paying users on Lovable, Bolt, Replit or Cursor; dev shops can resell it</td>
+<td>$1,500 per audit + $300/mo to re-audit each release; $20–$60 in Claude tokens per audit</td>
+<td>Founders who launched in the last 12 months, 1–10 staff; send a free “7 holes in AI-built apps” checklist. Never test a live app without written permission</td>
+</tr>
+<tr>
+<td><strong>ActivityWatch</strong> – local time tracker; the data stays on the machine<br><a target="_blank" rel="noopener" href="https://github.com/ActivityWatch/activitywatch">ActivityWatch/activitywatch</a></td>
+<td>Time-leak audit of the owner + up to 2 staff: top five time sinks ranked, each with an AI fix</td>
+<td>Companies with 5–50 staff who feel busy all week but can't say where the time goes</td>
+<td>$999 one-time assessment, then upsell implementation; cost is a $20/mo Claude plan</td>
+<td>Google Maps offices; owner or ops manager; offer a free 15-minute mini-assessment</td>
+</tr>
+<tr>
+<td><strong>Elmo</strong> – open-source AI-visibility tracker (how ChatGPT, Claude, Perplexity, Gemini and Grok mention a brand)<br><a target="_blank" rel="noopener" href="https://github.com/elmohq/elmo">elmohq/elmo</a></td>
+<td>Proof of whether AI recommends them or a competitor, against their top 3 rivals, plus how to close the gap</td>
+<td>Local services that live on “best X near me”: law firms, med spas, dentists</td>
+<td>$999 assessment + $300/mo monitoring; free self-hosted or $29/mo cloud</td>
+<td>Ask ChatGPT for “the best in town”, screenshot the answer, send it as a free mini-assessment</td>
+</tr>
+<tr>
+<td><strong>Browser Use</strong> (use 2 of 2) – open-source AI browser agent<br><a target="_blank" rel="noopener" href="https://github.com/browser-use/browser-use">browser-use/browser-use</a></td>
+<td>7-day secret-shopper test of the site, chat, booking and quote forms, scored by Claude: how many paid leads go unanswered and how slow the slowest reply is</td>
+<td>Home services, med spas, law firms – anyone paying for ads or leads</td>
+<td>$999 assessment, then upsell a speed-to-lead build (~$1,000/mo or more)</td>
+<td>Businesses running Google or Meta ads; fill in their form, time the reply, share the result</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Monitoring &amp; market intelligence</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scrapling</strong> – free scraper that gets past bot walls and survives site changes<br><a target="_blank" rel="noopener" href="https://github.com/D4Vinci/Scrapling">D4Vinci/Scrapling</a></td>
+<td>Weekly competitor price &amp; stock report; alerts within minutes when one of five rivals cuts a price or sells out</td>
+<td>Shopify/D2C brands (50–500 SKUs, $1–10M revenue, 3–5 named competitors)</td>
+<td>$500 setup + $300/mo; ~$40/mo for proxies and a server</td>
+<td>Shopify stores with 5–50 US staff; founder/owner/e-commerce manager; email a screenshot of a rival's price drop</td>
+</tr>
+<tr>
+<td><strong>Firecrawl</strong> – turns any website into clean text AI agents can read<br><a target="_blank" rel="noopener" href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td>
+<td>Weekly competitor digest: 20–30 rival pages watched daily; Claude explains price changes, new offers and new hires</td>
+<td>Businesses with 5–10 named rivals: SaaS, agencies, franchises, dealerships, med spas</td>
+<td>$199/mo (~5 h/mo for 10 clients)</td>
+<td>20–200 staff with a marketing manager; CMO/marketing manager/founder; send one free digest on their top three competitors</td>
+</tr>
+<tr>
+<td><strong>changedetection.io</strong> – watches any web page and alerts on change<br><a target="_blank" rel="noopener" href="https://github.com/dgtlmoon/changedetection.io">dgtlmoon/changedetection.io</a></td>
+<td>“Bid radar”: 30–100 public procurement portals watched, with a daily digest of bids in the client's trade</td>
+<td>Commercial contractors, janitorial, landscaping and IT integrators doing public work</td>
+<td>$500 setup + $350/mo (the speaker calls this a lowball); ~$10/mo in Claude tokens</td>
+<td>Job posts for estimators; owner/head of business development; send three open bids in their county this week</td>
+</tr>
+<tr>
+<td><strong>Browser Use</strong> (use 1 of 2) – AI browser agent for sites with no API<br><a target="_blank" rel="noopener" href="https://github.com/browser-use/browser-use">browser-use/browser-use</a></td>
+<td>Permit tracker: checks every city permit portal daily, updates a sheet, texts the project manager on any change, so inspections are booked the day permits clear</td>
+<td>Home builders, remodelers, pool and solar installers with 20+ active permits across several cities</td>
+<td>$1,500 setup + $250/mo; ~$30/mo AI + server</td>
+<td>Job posts for permit coordinators; owner/ops manager; ask how many hours a week go into checking portals</td>
+</tr>
+<tr>
+<td><strong>Uptime Kuma</strong> – self-hosted monitor for uptime, SSL certificates and domain expiry<br><a target="_blank" rel="noopener" href="https://github.com/louislam/uptime-kuma">louislam/uptime-kuma</a></td>
+<td>24/7 monitoring of the site, checkout and booking forms with text alerts and a monthly report – an “insurance policy”</td>
+<td>Online stores, clinics with online booking, web agencies (white-label resale)</td>
+<td>$99/mo direct, or $300/mo wholesale to an agency for 50 sites; ~$5/mo server</td>
+<td>Check the prospect's public SSL certificate date and email it: “your SSL expires in nine days”</td>
+</tr>
+<tr>
+<td><strong>Agent Reach</strong> – lets Claude Code read Reddit, X, YouTube, LinkedIn and job boards with no API fees<br><a target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach">Panniantong/Agent-Reach</a></td>
+<td>Daily list of five public posts asking for what the client sells, each with a reply drafted in their voice, plus what people dislike about competitors</td>
+<td>SaaS (5–50 staff), agencies, niche e-commerce brands</td>
+<td>$500 setup + $400/mo; ~$10/mo hosting</td>
+<td>Founder/head of growth/marketing; send five real threads from the last seven days</td>
+</tr>
+<tr>
+<td><strong>Frigate</strong> – open-source camera recorder with object detection<br><a target="_blank" rel="noopener" href="https://github.com/blakeblackshear/frigate">blakeblackshear/frigate</a></td>
+<td>After-hours camera alerts straight to the owner's phone (“someone is in the lot at 2 a.m.”)</td>
+<td>Car lots, storage yards, construction sites, retail stores that already have cameras</td>
+<td>$1,000–$2,000 setup + up to $150/mo</td>
+<td>Google Maps; scan their reviews for theft or break-ins; offer free alerts on one camera</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Sales &amp; lead response</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activepieces</strong> – open-source Zapier/Make with 760+ apps, MCP, no per-task fees<br><a target="_blank" rel="noopener" href="https://github.com/activepieces/activepieces">activepieces/activepieces</a></td>
+<td>Speed-to-lead build: every web-form or Facebook lead gets a personalised text within 60 seconds, day or night, is added to the CRM, and the owner is alerted</td>
+<td>Home services (HVAC, roofing, plumbing, landscaping, pest control), 10–50 staff, 100+ leads/mo</td>
+<td>$1,000 setup + $150/mo (hosting, fixes, one new flow per quarter)</td>
+<td>Prefer companies on Housecall Pro (native integration); fill in their web form and time the reply</td>
+</tr>
+<tr>
+<td><strong>Pipecat</strong> – framework for real-time voice agents (free alternative to Vapi or Bland)<br><a target="_blank" rel="noopener" href="https://github.com/pipecat-ai/pipecat">pipecat-ai/pipecat</a></td>
+<td>After-hours AI receptionist that answers, qualifies, books or escalates, then texts the owner a summary</td>
+<td>Plumbing, HVAC, garage-door, locksmith and towing companies that live on emergency calls</td>
+<td>$1,500 setup + $400/mo; call minutes billed at cost (~10–15¢/min)</td>
+<td>Google Maps businesses not open 24/7; call them at 9 p.m. and send them their own voicemail</td>
+</tr>
+<tr>
+<td><strong>Typebot</strong> – open-source chatbot builder for websites and WhatsApp<br><a target="_blank" rel="noopener" href="https://github.com/baptisteArno/typebot.io">baptisteArno/typebot.io</a></td>
+<td>Bot asks qualifying questions, gives a quote range and books the call, with the answers in the calendar invite</td>
+<td>Higher-ticket firms booking calls from their site: roofing, HVAC, solar, med spas</td>
+<td>$1,000 setup + $150/mo or more; $10–$20/mo server</td>
+<td>Sites with a contact form but no chatbot; build a free demo bot from their FAQ</td>
+</tr>
+<tr>
+<td><strong>Chatwoot</strong> – shared inbox for WhatsApp, Instagram, Facebook, email and SMS<br><a target="_blank" rel="noopener" href="https://github.com/chatwoot/chatwoot">chatwoot/chatwoot</a></td>
+<td>One inbox for every channel, up to five seats, canned replies, leads auto-assigned by intent – no more missed DMs</td>
+<td>Businesses drowning in DMs: dental, med spa, auto dealers, home services (10–50 staff)</td>
+<td>$1,000 setup + $150/mo; optional AI agent at $19/agent billed through</td>
+<td>Sites with no chat widget; DM them on Instagram and time the reply (“you took 27 hours”)</td>
+</tr>
+<tr>
+<td><strong>Knowledge Work Plugins</strong> (Anthropic) – free Claude Cowork plugins for sales, support, legal, finance and more<br><a target="_blank" rel="noopener" href="https://github.com/anthropics/knowledge-work-plugins">anthropics/knowledge-work-plugins</a></td>
+<td>Sales plugin wired into the CRM and playbook: call prep in 2 minutes instead of 20, same-day follow-up drafts, Monday pipeline review</td>
+<td>B2B sales teams with 3–15 reps on HubSpot or Close; SaaS, MSPs, logistics, staffing</td>
+<td>$2,500 setup per department + $500/mo; $0 cost (client pays for Claude seats)</td>
+<td>Tech-stack filter for HubSpot/Close, 20–200 staff, hiring SDRs/AEs; send a sample call brief about their company</td>
+</tr>
+<tr>
+<td><strong>Presenton</strong> – open-source Gamma alternative with an API<br><a target="_blank" rel="noopener" href="https://github.com/presenton/presenton">presenton/presenton</a></td>
+<td>Brand template + form (or call recording) → on-brand proposal deck the same day, no designer</td>
+<td>Sales teams sending 20+ custom proposals/mo: contractors, agencies, staffing, events, commercial real estate</td>
+<td>$2,500 setup + $200/mo (Gamma: ~$400/mo for 10 seats)</td>
+<td>Job posts for proposal writers/sales coordinators, 20–200 staff; rebuild their last proposal live on the call</td>
+</tr>
+<tr>
+<td><strong>WhisperX</strong> – speech-to-text that labels who said what<br><a target="_blank" rel="noopener" href="https://github.com/m-bain/whisperX">m-bain/whisperX</a></td>
+<td>Weekly scorecard on every recorded inbound call: booking rate, missed upsells, coaching notes per rep</td>
+<td>Home services and auto repair with 2–5 people on the phones and call recording on</td>
+<td>$500 setup + $500/mo; ~$20/mo GPU</td>
+<td>Job posts for CSRs/dispatchers, 10–50 staff; mystery-shop their line and send the scorecard for that call</td>
+</tr>
+<tr>
+<td><strong>Twenty</strong> – open-source CRM with an MCP server, usable by talking to Claude<br><a target="_blank" rel="noopener" href="https://github.com/twentyhq/twenty">twentyhq/twenty</a></td>
+<td>Spreadsheet-to-CRM migration: import, custom fields, pipeline, email sync and Claude hookup, so the owner can ask “which opportunities have gone stale?”</td>
+<td>Contractors and B2B service firms with 3–10 salespeople on a spreadsheet or an unused CRM</td>
+<td>$1,500 setup + $150/mo (Pipedrive: $39–$59 a seat)</td>
+<td>5–30 staff without a working CRM; owner/sales manager; ask “where do your sales live today?”</td>
+</tr>
+</tbody>
+</table>
+<h3>4. Marketing &amp; customer retention</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Listmonk</strong> – open-source Mailchimp alternative<br><a target="_blank" rel="noopener" href="https://github.com/knadh/listmonk">knadh/listmonk</a></td>
+<td>Three-email win-back sequence + two campaigns a month to the whole list – past customers rebook</td>
+<td>Dentists, HVAC, med spas, gyms with 2,000+ past customers in their CRM</td>
+<td>$750 setup + $400/mo; ~$15/mo server and sending</td>
+<td>Google Maps businesses with 300+ reviews: “400 reviews means thousands of customers you never email”</td>
+</tr>
+<tr>
+<td><strong>Postiz</strong> – open-source Buffer/Hootsuite scheduler<br><a target="_blank" rel="noopener" href="https://github.com/gitroomhq/postiz-app">gitroomhq/postiz-app</a></td>
+<td>12–16 Claude-written posts a month in the client's voice, scheduled, plus a monthly performance report</td>
+<td>Med spas, gyms, realtors, restaurants whose last post was months ago</td>
+<td>$250 setup + $500/mo; ~$10/mo server for all clients</td>
+<td>4.5-star+ businesses with no Instagram post in 60+ days; send a screenshot of the dead feed + three sample posts</td>
+</tr>
+<tr>
+<td><strong>Dub</strong> – open-source link attribution: short links and QR codes that track clicks and conversions<br><a target="_blank" rel="noopener" href="https://github.com/dubinc/dub.link">dubinc/dub.link</a></td>
+<td>Unique QR code or link on every mailer, yard sign and truck wrap, plus a monthly report on which channels pay</td>
+<td>Home services spending $3K+/mo on offline marketing; real-estate teams; print shops can white-label it</td>
+<td>$500 setup + $250/mo; Dub's cloud plan is the only cost</td>
+<td>HVAC/roofing/plumbing, 10–50 staff; ask “which of your last three mailers made money?”</td>
+</tr>
+<tr>
+<td><strong>Formbricks</strong> – open-source Qualtrics/Typeform alternative<br><a target="_blank" rel="noopener" href="https://github.com/formbricks/formbricks">formbricks/formbricks</a></td>
+<td>One-question text survey after each job: happy customers sent to Google reviews, unhappy ones flagged to the owner, monthly sentiment report</td>
+<td>Home services, clinics, auto repair with 100+ jobs/mo and a rating under 4.5</td>
+<td>$500 setup + $100/mo (Delighted: $39–$249/mo)</td>
+<td>Rating under 4.5 with 100+ reviews; email them their last three one-star reviews and offer the fix</td>
+</tr>
+</tbody>
+</table>
+<h3>5. Content &amp; creative production</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenShorts</strong> – open-source Opus Clip: finds the best moments, cuts vertical clips, adds captions<br><a target="_blank" rel="noopener" href="https://github.com/mutonby/openshorts">mutonby/openshorts</a></td>
+<td>8–10 curated, captioned clips per episode with hooks, scheduled to TikTok, Reels and Shorts – 30–40 shorts a month</td>
+<td>Experts already recording long-form without clips: realtors, advisors, lawyers, coaches, podcast hosts</td>
+<td>$400/mo for four episodes (~3 h/mo per client)</td>
+<td>Job posts for video/short-form editors; podcasts with 20+ episodes and no shorts; send three free clips</td>
+</tr>
+<tr>
+<td><strong>Voice Studio</strong> – free local alternative to ElevenLabs (voice cloning and dubbing)<br><a target="_blank" rel="noopener" href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></td>
+<td>“Spanish channel in a box”: existing videos dubbed in the creator's own voice, captioned and posted</td>
+<td>Coaches, course creators and YouTubers (10K–250K subs) in business, finance or fitness</td>
+<td>$1,000 setup + $750/mo for up to eight videos; ~$0 cost (runs locally)</td>
+<td>Creators without a Spanish channel; send a 60-second Spanish clip of their top video. Clone a real voice only with written consent</td>
+</tr>
+<tr>
+<td><strong>ComfyUI</strong> – the most popular open-source AI image studio<br><a target="_blank" rel="noopener" href="https://github.com/Comfy-Org/ComfyUI">Comfy-Org/ComfyUI</a></td>
+<td>Seven-image listing set per product (lifestyle scenes, infographics) built from real product photos, in ~48 hours</td>
+<td>Amazon/Shopify brands with 10+ products and weak images (white background only, or fewer than seven)</td>
+<td>$750 per listing set; a few dollars of GPU per set</td>
+<td>Shopify stores and Amazon listings with fewer than seven images; redo their main image for free</td>
+</tr>
+<tr>
+<td><strong>HyperFrames</strong> (HeyGen) – agents turn HTML into MP4 video and animation<br><a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a></td>
+<td>A 30-second vertical reel (photos, price, address, captions, music) for every listing the day it goes live</td>
+<td>Real-estate teams and brokerages</td>
+<td>$500 per template + $20 per listing; pennies per video</td>
+<td>Broker/team lead/marketing coordinator; build three reels from their active listings</td>
+</tr>
+<tr>
+<td><strong>OpenMontage</strong> – agentic video production studio (scripts, scenes, edits from a prompt)<br><a target="_blank" rel="noopener" href="https://github.com/OpenMontageInc/OpenMontage">OpenMontageInc/OpenMontage</a></td>
+<td>Four short product ads a month from product photos, modelled on ads already working in the niche</td>
+<td>Shopify/D2C brands doing $1–10M a year that run Meta ads</td>
+<td>$500 setup + $1,000/mo; ~$100/mo video credits</td>
+<td>Meta Ad Library brands running only static image ads; send a free 15-second sample ad</td>
+</tr>
+<tr>
+<td><strong>Impeccable</strong> – design skill that lets Claude Code critique and redesign pages and remove the “AI look”<br><a target="_blank" rel="noopener" href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></td>
+<td>Dated or vibe-coded website rebuilt and polished in under 48 hours – a foot in the door for retainers</td>
+<td>Local service businesses with old sites; founders with vibe-coded sites</td>
+<td>$1,500 one-time</td>
+<td>Google Maps businesses with 4.5+ stars; redo the homepage for free and send the before/after</td>
+</tr>
+<tr>
+<td><strong>Open Notebook</strong> – private, self-hosted NotebookLM alternative<br><a target="_blank" rel="noopener" href="https://github.com/lfnovo/open-notebook">lfnovo/open-notebook</a></td>
+<td>A 10-minute weekly branded audio briefing built from the client's newsletters and industry news – no recording</td>
+<td>CPA firms, consultancies and trade associations that already publish a newsletter</td>
+<td>$1,000 setup + $600/mo for four episodes; ~$30/mo hosting</td>
+<td>Firms with an active newsletter; turn their last issue into a five-minute episode</td>
+</tr>
+</tbody>
+</table>
+<h3>6. Back office: documents, money &amp; data</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paperless-ngx</strong> – scans, reads, auto-tags and full-text-searches documents<br><a target="_blank" rel="noopener" href="https://github.com/paperless-ngx/paperless-ngx">paperless-ngx/paperless-ngx</a></td>
+<td>Old files digitised, new ones auto-filed, and Claude Q&amp;A over the whole archive within 30 days – any file in 10 seconds, safe from fire or flood</td>
+<td>CPA firms, law firms, property managers, title companies (5–50 staff)</td>
+<td>$2,000 setup + $200/mo; bulk scanning billed at cost; ~$15/mo hosting</td>
+<td>Job posts for file clerks; ask “how long does it take to find a file from 2021?”, then send a Loom demo</td>
+</tr>
+<tr>
+<td><strong>Docling</strong> (IBM) – turns PDFs, scans and photos into clean data<br><a target="_blank" rel="noopener" href="https://github.com/docling-project/docling">docling-project/docling</a></td>
+<td>Bills entered into QuickBooks automatically, each coded to vendor and account by Claude with a human approving</td>
+<td>Contractors with heavy accounts payable; bookkeeping firms that resell it to their clients</td>
+<td>$1,500 setup + $300/mo for up to 300 documents, then $1 per document</td>
+<td>Job posts for AP clerks/data entry, 10–100 staff; ask for 10 mock invoices and send a Loom demo</td>
+</tr>
+<tr>
+<td><strong>Invoice Ninja</strong> – self-hosted invoicing, quotes and payments (open-source FreshBooks)<br><a target="_blank" rel="noopener" href="https://github.com/invoiceninja/invoiceninja">invoiceninja/invoiceninja</a></td>
+<td>Payment-link invoices, reminders at 3/7/14/30 days, Claude-drafted escalations, a weekly who-owes-you report – cash in faster</td>
+<td>Contractors, B2B service firms, manufacturers and distributors with $50K+ more than 30 days late</td>
+<td>$1,000 setup + $300/mo; ~$10/mo server</td>
+<td>Job posts for billing coordinators, 10–100 staff; ask “what's your AR over 60 days?”</td>
+</tr>
+<tr>
+<td><strong>Documenso</strong> – open-source DocuSign alternative<br><a target="_blank" rel="noopener" href="https://github.com/documenso/documenso">documenso/documenso</a></td>
+<td>The five most-used contracts as templates with signing links and an intake form that auto-fills them – signed in minutes, DocuSign bill gone</td>
+<td>Property managers, contractors, gyms and staffing firms sending 50+ documents/mo with 2–10 senders</td>
+<td>$750 setup + $100/mo; Documenso's ~$40/mo (5 users) billed back</td>
+<td>Owner/office or leasing manager; ask how many DocuSign seats they pay for; rebuild their lease live on the call</td>
+</tr>
+<tr>
+<td><strong>Metabase</strong> – open-source business-intelligence dashboards<br><a target="_blank" rel="noopener" href="https://github.com/metabase/metabase">metabase/metabase</a></td>
+<td>QuickBooks, CRM and ad accounts in one dashboard of 5–10 key numbers, plus a Monday KPI email – run on data, not gut feel</td>
+<td>$2–20M businesses with 20–100 staff: contractors, multi-location clinics, distributors, manufacturers</td>
+<td>$2,500 setup + $400/mo; ~$20/mo hosting</td>
+<td>Job posts for reporting analysts; ask for the five numbers they check each Monday and mock up the dashboard free</td>
+</tr>
+<tr>
+<td><strong>Financial Services</strong> (Anthropic) – finance agents and skills for Claude Cowork and Claude Code<br><a target="_blank" rel="noopener" href="https://github.com/anthropics/financial-services">anthropics/financial-services</a></td>
+<td>Listing pack for each business for sale – marketing package, blind teaser, target-buyer list – so listings go to market in days</td>
+<td>Business brokers and small M&amp;A advisors listing 5+ businesses a year</td>
+<td>$1,000 per listing pack; a $20/mo Claude plan. The speaker sold a similar service for $3,000</td>
+<td>Google Maps “business broker”; rewrite one live teaser for free</td>
+</tr>
+</tbody>
+</table>
+<h3>7. Operations, people &amp; knowledge</h3>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Outcome sold</th>
+<th>Target customers</th>
+<th>Pricing model</th>
+<th>How to find the leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dify</strong> – platform for building production AI agents and chatbots<br><a target="_blank" rel="noopener" href="https://github.com/langgenius/dify">langgenius/dify</a></td>
+<td>Private handbook bot trained on SOPs and price sheets, refreshed monthly – onboarding in days, documents kept away from OpenAI</td>
+<td>Service firms with 20–100 staff and high turnover: home services, property management, insurance, staffing</td>
+<td>$1,500 setup + $250/mo; Dify Cloud ($59/mo) billed through</td>
+<td>Companies with 3+ open roles; owner/COO/ops; ask how often staff ask things already in the SOPs</td>
+</tr>
+<tr>
+<td><strong>OpenMausBot</strong> (“AI Team Install”) – open-source harness for a team of AI bots in the client's chat app, on their own machine<br><a target="_blank" rel="noopener" href="https://github.com/milind-soni/OpenMausBot">milind-soni/OpenMausBot</a></td>
+<td>Three bots for the owner – inbox triage, weekly KPI report, follow-up chaser – with nothing sent without approval</td>
+<td>Firms with 5–50 staff considering hiring an assistant</td>
+<td>$2,000 setup + $500/mo; $0 cost (client pays the model subscription)</td>
+<td>Job posts for executive assistants; start with Mac-based companies; send a Loom of a bot writing a brief on them</td>
+</tr>
+<tr>
+<td><strong>DeepTutor</strong> – AI tutor built from course materials, with quizzes and question banks<br><a target="_blank" rel="noopener" href="https://github.com/HKUDS/DeepTutor">HKUDS/DeepTutor</a></td>
+<td>A private 24/7 tutor built from the school's own material – better-prepared students, fewer repeat questions (no pass-rate promises)</td>
+<td>Real-estate and insurance CE, CDL and trade-licensing schools with 50+ students a month</td>
+<td>$2,000 setup + $500/mo; ~$30/mo model usage</td>
+<td>Google Maps licensing schools; build a free 20-question practice tutor from their public study guide</td>
+</tr>
+<tr>
+<td><strong>InvenTree</strong> – open-source inventory and parts tracker (barcodes, stock levels, suppliers, POs)<br><a target="_blank" rel="noopener" href="https://github.com/inventree/InvenTree">inventree/InvenTree</a></td>
+<td>Off spreadsheets: one view of in stock, low and on order, barcode labels and reorder alerts before a stock-out</td>
+<td>Manufacturers, repair shops, Etsy/Shopify makers tracking stock in spreadsheets</td>
+<td>$1,500 setup + $250/mo; ~$10/mo server</td>
+<td>Small manufacturers and repair shops hiring inventory or warehouse managers; offer a free stock cleanup</td>
+</tr>
+<tr>
+<td><strong>Traccar</strong> – open-source GPS tracking platform (web and mobile)<br><a target="_blank" rel="noopener" href="https://github.com/traccar/traccar">traccar/traccar</a></td>
+<td>GPS on every truck, an AI end-of-day recap of late arrivals and long idle stops, and “your technician is 10 minutes away” texts</td>
+<td>HVAC, plumbing, landscaping and pest-control firms with 5–30 trucks</td>
+<td>$1,500–$3,000 setup + $25–$35 per vehicle per month</td>
+<td>Reviews complaining about late technicians; companies hiring drivers; one truck free for a week</td>
+</tr>
+<tr>
+<td><strong>Frappe HR</strong> – open-source HR and payroll (vs Workday, or Gusto at ~$50 a seat)<br><a target="_blank" rel="noopener" href="https://github.com/frappe/hrms">frappe/hrms</a></td>
+<td>Applicants scored against the owner's checklist and job description: a shortlist of the top 10%, each with a summary and tailored screening questions</td>
+<td>High-turnover employers: restaurants, home health, sober living, cleaning companies, franchises</td>
+<td>$2,500 setup + $400–$600/mo</td>
+<td>Indeed postings that never close; score one batch of applicants for free</td>
+</tr>
+<tr>
+<td><strong>Text-to-CAD</strong> – an agent writes 3D models as Python scripts, checked for manufacturability<br><a target="_blank" rel="noopener" href="https://github.com/earthtojake/text-to-cad">earthtojake/text-to-cad</a></td>
+<td>A photo of a broken or discontinued part turned into a CAD file ready to 3D-print or machine – equipment back in service in days</td>
+<td>Equipment repair shops, small manufacturers, 3D-print shops</td>
+<td>$300 per part, fabrication at cost; cost is the Claude plan</td>
+<td>Model one part they service for free. No load-bearing parts without an engineer</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>Source: <a target="_blank" rel="noopener" href="https://podcasts.apple.com/us/podcast/build-with-ai/id1689819329?i=1000806877222">43 Github repos you can turn into an AI-powered service</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://podcasts.apple.com/us/podcast/build-with-ai/id1689819329?i=1000806877222" target="_blank" rel="noopener">43 Github repos you can turn into an AI-powered service</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
