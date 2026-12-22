@@ -11608,5 +11608,23 @@
     "thumbnail_url": "",
     "source_url": "https://podcasts.apple.com/us/podcast/the-delingpod-the-james-delingpole-podcast/id1449753062?i=1000808637520",
     "published_at": "2026-12-22T15:28:35.944991+00:00"
+  },
+  {
+    "slug": "dannyjones-i-went-to-the-deepest-place-on-earth-what-i-found-should-not-exist-vi-9606",
+    "title": "DannyJones | \"I Went to the Deepest Place On Earth & What I Found Should Not Exist.\" | Victor Vescovo",
+    "content_type": "conversation",
+    "word_count": 44302,
+    "thumbnail_url": "https://img.youtube.com/vi/n-d1itEdKio/maxresdefault.jpg",
+    "source_url": "https://www.youtube.com/watch?v=n-d1itEdKio",
+    "published_at": "2026-12-22T20:17:17.914628+00:00"
+  },
+  {
+    "slug": "chris-koerner-uses-ai-agents-to-build-profitable-websites-chriskoerner-9616",
+    "title": "Chris Koerner uses AI agents to build profitable websites #chriskoerner",
+    "content_type": "short",
+    "word_count": 590,
+    "thumbnail_url": "https://img.youtube.com/vi/HcFnQDtFDq4/maxresdefault.jpg",
+    "source_url": "https://youtube.com/shorts/HcFnQDtFDq4?si",
+    "published_at": "2026-12-22T20:17:18.450317+00:00"
   }
 ]
