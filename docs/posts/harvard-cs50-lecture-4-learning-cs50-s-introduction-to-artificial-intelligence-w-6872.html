@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Harvard CS50 | Lecture 4 - Learning - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Harvard CS50 | Lecture 4 - Learning - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</h1>
+        <p class="hero-subtitle">An overview of supervised, reinforcement, and unsupervised learning techniques with hands‑on Python examples.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/-g0iJjnO2_w/maxresdefault.jpg" alt="Harvard CS50 | Lecture 4 - Learning - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020">
+
+        <article class="content">
+<h2>Overview</h2>
+<ul>
+<li>The lecture shifts from classic AI search problems to <strong>machine learning</strong>, where a computer discovers patterns from data instead of following explicit instructions.</li>
+<li>Three major learning paradigms are introduced: <strong>supervised learning</strong>, <strong>reinforcement learning</strong>, and <strong>unsupervised learning</strong>.</li>
+<li>Throughout the session, David Malan demonstrates how these ideas are implemented in Python using the scikit-learn library.</li>
+</ul>
+<h2>Supervised Learning</h2>
+<ul>
+<li><strong>Goal:</strong> Learn a function (f) that maps input features to output labels using a labeled dataset (input-output pairs).</li>
+<li><strong>Typical tasks:</strong></li>
+<li><strong>Classification</strong> – assign discrete categories (e.g., rain vs. no rain, authentic vs. counterfeit banknotes).</li>
+<li><strong>Regression</strong> – predict continuous values (e.g., sales from advertising spend).</li>
+<li><strong>Key concepts:</strong></li>
+<li><strong>Hypothesis function (h)</strong> – a parameterized model (weights) that approximates the true function.</li>
+<li><strong>Feature vectors</strong> (x) and <strong>weight vectors</strong> (w); the model output is often the dot product (w \cdot x).</li>
+<li><strong>Decision boundary</strong> – a line (or hyperplane) separating classes; the sign of (w \cdot x + w_0) determines the predicted class.</li>
+</ul>
+<h3>Classification algorithms</h3>
+<ul>
+<li><strong>Nearest-neighbor classification</strong> – assign the label of the closest training point.</li>
+<li><strong>k-nearest-neighbors (k-NN)</strong> – look at the <em>k</em> closest points and choose the majority label. Works well for small <em>k</em>; larger <em>k</em> smooths noise.</li>
+<li><strong>Linear models</strong> – fit a line (or hyperplane) using <strong>linear regression</strong> or the <strong>perceptron learning rule</strong>. The perceptron updates weights iteratively:
+  [ w_i \leftarrow w_i + \alpha (y - \hat y) x_i ]</li>
+<li><strong>Logistic regression</strong> – replaces the hard threshold with a sigmoid (soft) threshold, producing probabilities between 0 and 1.</li>
+<li><strong>Support vector machines (SVMs)</strong> – find the <strong>maximum-margin separator</strong> (the widest possible gap) between classes, optionally using kernels to handle non-linear data.</li>
+</ul>
+<h3>Evaluating models</h3>
+<ul>
+<li><strong>Loss functions</strong> quantify prediction error:</li>
+<li><strong>0-1 loss</strong> for classification (0 if correct, 1 if wrong).</li>
+<li><strong>L1 loss</strong> (absolute error) and <strong>L2 loss</strong> (squared error) for regression.</li>
+<li><strong>Overfitting</strong> occurs when a model fits the training data too closely and fails to generalize.</li>
+<li><strong>Regularization</strong> adds a complexity penalty (λ·‖w‖) to the loss, encouraging simpler hypotheses.</li>
+<li><strong>Cross-validation</strong> splits data into training and testing sets:</li>
+<li><strong>Hold-out</strong> (e.g., 50/50 split).</li>
+<li><strong>k-fold</strong> (e.g., 10-fold) repeats training on <em>k-1</em> folds and validates on the remaining fold, averaging results.</li>
+</ul>
+<h3>Practical Python Demo (banknote Classification)</h3>
+<ul>
+<li>Load <code>banknotes.csv</code> (four numeric features, label 0 = authentic, 1 = counterfeit).</li>
+<li>Split data manually, then with <code>train_test_split</code>.</li>
+<li>Fit three models with scikit-learn:
+  1. <strong>Perceptron</strong> – ~99 % accuracy.
+  2. <strong>SVM (SVC)</strong> – ~99.4 % accuracy.
+  3. <strong>k-Neighbors</strong> – 1-NN gives 99.9 % accuracy; 3-NN reaches 100 % on this split.</li>
+<li>Demonstrates how swapping models is trivial with the library.</li>
+</ul>
+<h2>Reinforcement Learning</h2>
+<ul>
+<li><strong>Setting:</strong> An agent interacts with an environment, receiving <strong>rewards</strong> (positive) or <strong>punishments</strong> (negative) for actions.</li>
+<li>Modeled as a <strong>Markov Decision Process (MDP)</strong> with states (S), actions (A), transition probabilities, and reward function (R).</li>
+<li><strong>Q-learning</strong> learns a value function (Q(s,a)) estimating the expected return of taking action (a) in state (s):
+  [ Q(s,a) \leftarrow Q(s,a) + \alpha \big[ r + \gamma \max_{a'} Q(s',a') - Q(s,a) \big] ]</li>
+<li>(\alpha) = learning rate, (\gamma) = discount factor for future rewards.</li>
+<li><strong>Exploration vs. exploitation:</strong></li>
+<li><strong>Exploitation</strong> – choose the action with highest current (Q) value.</li>
+<li><strong>Exploration</strong> – try random actions to discover better strategies.</li>
+<li><strong>ε-greedy</strong> policy: with probability (1-\epsilon) exploit, with probability (\epsilon) explore.</li>
+<li><strong>Demo:</strong> AI learns to play the game <strong>Nim</strong>.</li>
+<li>With no training, the AI acts randomly and loses.</li>
+<li>After 10,000 self-play games, the AI consistently makes optimal moves, illustrating how experience shapes (Q) values.</li>
+</ul>
+<h2>Unsupervised Learning</h2>
+<ul>
+<li>No labeled output; the goal is to discover structure in the data.</li>
+<li><strong>Clustering</strong> groups similar items together.</li>
+<li><strong>k-means clustering</strong> algorithm:
+  1. Randomly initialise <em>k</em> cluster centroids.
+  2. Assign each point to the nearest centroid.
+  3. Re-compute centroids as the mean of assigned points.
+  4. Repeat steps 2-3 until assignments stabilise.</li>
+<li>Illustrated with a 2-D point cloud split into three clusters, showing iterative refinement of centroids.</li>
+</ul>
+<h2>Key insights</h2>
+<ol>
+<li><strong>Supervised learning transforms labeled data into predictive functions</strong> using linear models, nearest-neighbor methods, or margin-based classifiers like SVMs.</li>
+<li><strong>Loss functions and regularization balance fit versus complexity</strong>, preventing overfitting and improving generalisation.</li>
+<li><strong>Cross-validation is essential</strong> for estimating real-world performance without leaking test information into training.</li>
+<li><strong>Reinforcement learning builds policies from trial-and-error</strong>, with Q-learning providing a simple yet powerful way to estimate action values.</li>
+<li><strong>Unsupervised clustering (k-means) discovers hidden groupings</strong> without any ground-truth labels, useful in genetics, image segmentation, and market segmentation.</li>
+</ol>
+<hr />
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-g0iJjnO2_w">Harvard CS50 | Lecture 4 - Learning - CS50's Introduction to Artificial Intelligence with Python 2020</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=-g0iJjnO2_w" target="_blank" rel="noopener">Harvard CS50 | Lecture 4 - Learning - CS50&#x27;s Introduction to Artificial Intelligence with Python 2020</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>

@@ -11707,5 +11707,32 @@
     "thumbnail_url": "https://img.youtube.com/vi/R7lfwQPV9fI/maxresdefault.jpg",
     "source_url": "https://youtu.be/R7lfwQPV9fI?si",
     "published_at": "2026-12-30T17:47:54.451335+00:00"
+  },
+  {
+    "slug": "harvard-cs50-lecture-4-learning-cs50-s-introduction-to-artificial-intelligence-w-6872",
+    "title": "Harvard CS50 | Lecture 4 - Learning - CS50's Introduction to Artificial Intelligence with Python 2020",
+    "content_type": "reading",
+    "word_count": 28139,
+    "thumbnail_url": "https://img.youtube.com/vi/-g0iJjnO2_w/maxresdefault.jpg",
+    "source_url": "https://www.youtube.com/watch?v=-g0iJjnO2_w",
+    "published_at": "2026-12-30T22:24:28.157163+00:00"
+  },
+  {
+    "slug": "harvard-cs50-lecture-6-language-cs50-s-introduction-to-artificial-intelligence-w-6874",
+    "title": "Harvard CS50 | Lecture 6 - Language - CS50's Introduction to Artificial Intelligence with Python 2023",
+    "content_type": "reading",
+    "word_count": 16561,
+    "thumbnail_url": "https://img.youtube.com/vi/QAZc9xsQNjQ/maxresdefault.jpg",
+    "source_url": "https://www.youtube.com/watch?v=QAZc9xsQNjQ",
+    "published_at": "2026-12-30T22:24:28.650589+00:00"
+  },
+  {
+    "slug": "crrow777-episode712-brown-s-gas-10377",
+    "title": "Crrow777 | Episode712 - Brown's Gas",
+    "content_type": "conversation",
+    "word_count": 23169,
+    "thumbnail_url": "",
+    "source_url": "https://drive.google.com/file/d/1J-NcErosJS8uVDPeZqruW0sshdoNNxQo/view?usp=sharing",
+    "published_at": "2026-12-30T22:24:29.410222+00:00"
   }
 ]

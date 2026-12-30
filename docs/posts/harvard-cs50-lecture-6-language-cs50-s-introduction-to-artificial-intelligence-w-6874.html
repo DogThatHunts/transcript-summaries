@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Harvard CS50 | Lecture 6 - Language - CS50&#x27;s Introduction to Artificial Intelligence with Python 2023</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>Harvard CS50 | Lecture 6 - Language - CS50&#x27;s Introduction to Artificial Intelligence with Python 2023</h1>
+        <p class="hero-subtitle">David Malan explores how computers parse natural language, moving from rule-based grammars and statistical models to the transformer architectures that power modern AI.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/QAZc9xsQNjQ/maxresdefault.jpg" alt="Harvard CS50 | Lecture 6 - Language - CS50&#x27;s Introduction to Artificial Intelligence with Python 2023">
+
+        <article class="content">
+<h2>Harvard CS50 | Lecture 6 - Language - cs50's Introduction to Artificial Intelligence with Python 2023</h2>
+<h3>The challenges of natural Language</h3>
+<p>David Malan opens the final lecture by distinguishing between the structured problems addressed in previous weeks (search, constraint satisfaction) and the nuance of <strong>natural language processing</strong>. He outlines key NLP tasks including automatic summarization, information extraction, machine translation, question answering, and text classification. Malan argues that before building models, we must understand the inherent challenges of language:</p>
+<ul>
+<li><strong>Syntax</strong>: The structural rules of language. Malan demonstrates that while some word arrangements are valid sentences (e.g., "Sherlock Holmes stepped briskly into the room"), others are syntactically invalid despite using correct words.</li>
+<li><strong>Ambiguity</strong>: Sentences can have multiple valid structures and meanings. He uses the example "I saw the man on the mountain with a telescope" to show it is unclear whether the speaker or the man possesses the telescope.</li>
+<li><strong>Semantics</strong>: The meaning of language. Malan contrasts syntactically correct but semantically nonsensical sentences (like Noam Chomsky's "Colorless green ideas sleep furiously") with different sentences that share the same meaning (e.g., "stepped briskly" vs. "walked quickly").</li>
+</ul>
+<h3>Rule-Based approaches and context-free grammars</h3>
+<p>Malan introduces a <strong>rule-based approach</strong> using <strong>context-free grammars</strong> to teach computers language structure. He explains:</p>
+<ul>
+<li><strong>Terminal Symbols</strong>: Actual words (e.g., nouns, verbs).</li>
+<li><strong>Non-Terminal Symbols</strong>: Abstract categories (e.g., N for noun, NP for noun phrase) that generate terminals.</li>
+<li><strong>Rewriting Rules</strong>: Instructions like <code>NP -&gt; D N</code> (a noun phrase can be a determiner followed by a noun).</li>
+</ul>
+<p>Using the Python library <strong>NLTK</strong>, Malan demonstrates parsing sentences into syntax trees. He shows how adding complexity (adjective phrases, prepositional phrases) allows for more nuanced parsing but highlights the difficulty of manually writing rules for all possible English sentences.</p>
+<h3>Statistical models: n-grams and Markov Chains</h3>
+<p>Transitioning from rules to statistics, Malan explains <strong>tokenization</strong> and <strong>n-grams</strong> (contiguous sequences of n items). By analyzing a corpus of Sherlock Holmes stories, he shows how the computer identifies common word sequences (bigrams, trigrams).</p>
+<ul>
+<li><strong>Markov Chains</strong>: These models predict the next word in a sequence based on previous words. Malan demonstrates generating Shakespearean-style text using a Markov model trained on his works.</li>
+<li><strong>Limitation</strong>: While statistically plausible, generated sentences often lack semantic meaning.</li>
+</ul>
+<h3>Text classification and Naive Bayes</h3>
+<p>Malan applies statistical learning to <strong>text classification</strong>, specifically <strong>sentiment analysis</strong> (positive vs. negative reviews). He introduces the <strong>bag of words model</strong>, which treats text as an unordered collection of words, ignoring grammar for simplicity.</p>
+<ul>
+<li><strong>Naive Bayes Classifier</strong>: Uses Bayes' rule to calculate the probability that a review is positive or negative given its words.</li>
+<li><strong>The "Naive" Assumption</strong>: It assumes all words are independent of each other. While unrealistic, this simplification yields effective results.</li>
+<li><strong>Laplace Smoothing</strong>: To prevent zero probabilities when a word appears in training data for only one class, Malan adds a small value (alpha) to all counts, ensuring the model remains robust against rare or unseen words.</li>
+</ul>
+<h3>Word Representations: from One-Hot to word2vec</h3>
+<p>To move beyond simple classification, Malan discusses representing words as numbers for neural networks.</p>
+<ul>
+<li><strong>One-Hot Encoding</strong>: A vector with a single 1 and rest 0s. Malan critiques this for being high-dimensional and failing to capture semantic similarity (e.g., "book" and "novel" are far apart).</li>
+<li><strong>Distributed Representations</strong>: Words are represented by vectors where meaning is distributed across multiple values.</li>
+<li><strong>Word2Vec</strong>: Inspired by J.R. Firth's quote, "You shall know a word by the company it keeps," this model learns vector representations based on context. Malan demonstrates that Word2Vec captures semantic similarity ("book" is close to "novel") and even analogical relationships (the vector math <code>king - man + woman</code> results in <code>queen</code>).</li>
+</ul>
+<h3>Recurrent Neural Networks and Attention</h3>
+<p>Malan addresses the challenge of processing variable-length sequences (sentences) using <strong>Recurrent Neural Networks (RNNs)</strong>.</p>
+<ul>
+<li><strong>Encoder-Decoder Architecture</strong>: An RNN encodes an input sequence into a final hidden state, which a second RNN then decodes into an output sequence.</li>
+<li><strong>The Bottleneck</strong>: Packing all information from a long sentence into a single fixed-size hidden state is difficult.</li>
+<li><strong>Attention Mechanism</strong>: This allows the decoder to pay attention to specific parts of the input sequence when generating each output word. Malan visualizes this with machine translation, showing how the model aligns French words with their most relevant English counterparts.</li>
+</ul>
+<h3>The Transformer Architecture</h3>
+<p>Finally, Malan introduces the <strong>Transformer</strong>, an architecture that solves the parallelization limitations of RNNs.</p>
+<ul>
+<li><strong>Parallel Processing</strong>: Unlike RNNs, Transformers process all words in a sequence simultaneously.</li>
+<li><strong>Positional Encoding</strong>: Since parallel processing loses word order, positional encodings are added to input vectors to retain sequence information.</li>
+<li><strong>Self-Attention</strong>: Each word attends to other words in the input to determine its encoded representation. <strong>Multi-headed attention</strong> allows the model to focus on different aspects of the input simultaneously.</li>
+<li><strong>Encoder-Decoder Structure</strong>: The encoder processes the input; the decoder generates output while attending to both previous output words and the encoded input.</li>
+</ul>
+<p>Malan concludes by summarizing the course's journey from search algorithms to knowledge representation, probability, optimization, machine learning, and finally, the complex language models that define modern AI.</p>
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QAZc9xsQNjQ">Harvard CS50 | Lecture 6 - Language - CS50's Introduction to Artificial Intelligence with Python 2023</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=QAZc9xsQNjQ" target="_blank" rel="noopener">Harvard CS50 | Lecture 6 - Language - CS50&#x27;s Introduction to Artificial Intelligence with Python 2023</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
