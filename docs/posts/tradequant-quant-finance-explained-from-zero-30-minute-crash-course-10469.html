@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>TradeQuant | Quant Finance Explained From Zero (30-Minute Crash Course)</title>
+    <meta name="description" content="reading">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-tag">Reading</div>
+        <h1>TradeQuant | Quant Finance Explained From Zero (30-Minute Crash Course)</h1>
+        <p class="hero-subtitle">This crash course demystifies quantitative finance by exploring market randomness, the mathematics of pricing and risk management, and the statistical traps that separate genuine trading edges from lucky noise.</p>
+        <div class="hero-line"></div>
+    </header>
+
+    <div class="container">
+        <img class="hero-thumb" src="https://img.youtube.com/vi/MoGpUDGCXyI/maxresdefault.jpg" alt="TradeQuant | Quant Finance Explained From Zero (30-Minute Crash Course)">
+
+        <article class="content">
+<h2>TradeQuant | Quant Finance Explained from Zero (30-minute Crash Course)</h2>
+<h3>Part one: how prices move</h3>
+<p>The foundation of quantitative finance rests on understanding market behavior, which often defies intuitive pattern recognition. The speaker illustrates this by comparing real S&amp;P 500 price charts with simulated coin-flip data, noting that both exhibit similar random slopes and runs, making them visually indistinguishable.</p>
+<ul>
+<li><strong>Random Walk Theory</strong>: Market prices closely resemble a random walk, a concept originally formalized by mathematician Louis Bachelier in 1900. Economist Paul Samuelson argued that if price movements were predictable, traders would act immediately to exploit them, thereby eliminating the predictability and leaving only unforeseen news as a driver.</li>
+<li><strong>Fat Tails and Volatility</strong>: While prices follow a random walk, they do not strictly adhere to the normal bell curve. As highlighted by Benoit Mandelbrot, financial markets exhibit "fat tails," meaning extreme price moves occur far more frequently than standard models predict. For instance, the 1987 crash saw a 20.5% single-day drop, an event the bell curve deems nearly impossible.</li>
+<li><strong>Volatility Clustering</strong>: Extreme days tend to cluster; a volatile day is significantly more likely to be followed by another volatile day, though the direction remains unpredictable. This clustering creates "fat tails" where risks are concentrated in storms rather than distributed evenly.</li>
+</ul>
+<h3>Part two: how to win without predicting</h3>
+<p>Since market direction is largely unpredictable, quantitative firms focus on finding small statistical edges and managing risk through position sizing and diversification.</p>
+<ul>
+<li><strong>The Power of Expected Value</strong>: Profitability relies on a positive expected value rather than predicting individual outcomes. Using a coin-flip analogy with a 52% win rate, the speaker demonstrates that while luck dominates in few trades, the small edge emerges clearly over thousands of trades. This principle allowed the trading firm Vortu to lose money on only one day out of 1,238.</li>
+<li><strong>Position Sizing and the Kelly Criterion</strong>: Even a winning strategy can fail if positions are too large. The speaker explains that growth peaks at an optimal position size defined by the Kelly Criterion formula ($2P - 1$). Over-leveraging, as seen in the collapse of Archegos Capital Management and Long-Term Capital Management (LTCM), leads to ruin because losses compound faster than gains when volatility is high.</li>
+<li><strong>Diversification and Sharpe Ratio</strong>: Risk is managed by combining uncorrelated strategies. By running many separate strategies with small edges, a firm can achieve a high Sharpe ratio (risk-adjusted return). However, this only works if the strategies do not fail simultaneously, as demonstrated during the August 2007 quant meltdown where correlated positions caused massive losses.</li>
+<li><strong>Pricing via Replication</strong>: The Black-Scholes-Merton model prices options not by predicting direction, but by creating a replicating portfolio of stocks and bonds. This approach removes the need to guess probability, relying instead on volatility and current prices. However, this model failed during the 1987 crash due to forced selling from "portfolio insurance" strategies.</li>
+</ul>
+<h3>Part three: how not to fool yourself</h3>
+<p>Identifying genuine trading edges requires rigorous testing to avoid statistical illusions, overfitting, and survivorship bias.</p>
+<ul>
+<li><strong>The Illusion of Backtesting</strong>: Many strategies appear profitable in backtests but fail in live trading due to transaction costs, slippage, and the exclusion of delisted companies (survivorship bias). The speaker notes that heavy retail traders often underperform the market simply because trading costs erode their returns.</li>
+<li><strong>Overfitting and Data Leakage</strong>: Machine learning models can easily find false patterns in historical data. The speaker demonstrates that a model trained on shuffled data appears highly accurate due to "data leakage" (seeing future information), but fails when tested on truly unseen future data. This highlights the danger of overfitting, where noise is mistaken for signal.</li>
+<li><strong>The Luck Test</strong>: Distinguishing skill from luck requires accounting for the number of attempts made. The speaker introduces a "Proof Score" based on the Sharpe ratio and the square root of time. Because testing many strategies increases the likelihood of finding a lucky outlier, the threshold for statistical significance must be raised.</li>
+<li><strong>The Final Verdict</strong>: In the initial comparison between two simulated strategies, Strategy B appeared superior but was actually a lucky outlier from 1,000 attempts. When tested against rigorous statistical bars for multiple tries, neither strategy proved its edge in the past. However, forward-looking simulations revealed that Strategy A possessed the real edge, while Strategy B was merely luck.</li>
+</ul>
+<p>Source: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MoGpUDGCXyI">TradeQuant | Quant Finance Explained From Zero (30-Minute Crash Course)</a></p>
+        </article>
+    </div>
+
+    <footer class="source-footer">
+        <p>Source: <a href="https://www.youtube.com/watch?v=MoGpUDGCXyI" target="_blank" rel="noopener">TradeQuant | Quant Finance Explained From Zero (30-Minute Crash Course)</a></p>
+        <p class="meta">Summary generated from the source transcript by AI &middot; for informational purposes only</p>
+    </footer>
+</body>
+</html>
