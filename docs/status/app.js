@@ -153,6 +153,13 @@ const RESOURCE_STATUS_META = {
   unknown: { cls: "neutral", label: "Unknown" },
 };
 
+function formatUtcDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}/${d.getUTCFullYear()}`;
+}
+
 function renderResourceSilo(container, resources) {
   if (!container) return;
   container.innerHTML = "";
@@ -164,13 +171,15 @@ function renderResourceSilo(container, resources) {
     const meta = RESOURCE_STATUS_META[r.status] || RESOURCE_STATUS_META.unknown;
     const card = document.createElement("div");
     card.className = `lane-card status-${meta.cls}`;
-    const resets = r.reopens_at ? new Date(r.reopens_at).toLocaleString() : "";
+    // Resets are whole UTC days (Tavily: the 1st of the month; Cloudflare: 00:00 UTC), so show
+    // the UTC date as MM/DD/YYYY -- a local time would put midnight UTC on the previous evening.
+    const resets = r.reopens_at ? formatUtcDate(r.reopens_at) : "";
     card.innerHTML = `
       <div class="lane-name">${escapeHtml(RESOURCE_NAMES[r.provider] || r.provider)} · ${escapeHtml(r.model)}</div>
       <div class="lane-status"><span class="dot" aria-hidden="true"></span>${escapeHtml(meta.label)}</div>
       <div class="lane-meta">Capacity: ${escapeHtml(String(r.capacity || "?"))}</div>
       ${r.reason ? `<div class="lane-meta">${escapeHtml(r.reason)}</div>` : ""}
-      ${resets ? `<div class="lane-meta">Resets: ${escapeHtml(resets)}</div>` : ""}
+      ${resets ? `<div class="lane-meta">Resets ${escapeHtml(resets)}</div>` : ""}
     `;
     container.appendChild(card);
   }
