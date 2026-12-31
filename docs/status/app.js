@@ -123,12 +123,56 @@ const LANE_TIERS = ["small", "medium", "large"];
 
 function renderLaneSilos(lanes) {
   const byTier = { small: [], medium: [], large: [] };
+  const resources = [];
   for (const lane of lanes || []) {
+    if (lane.tier === "resource") { resources.push(lane); continue; }
     const tier = LANE_TIERS.includes(lane.tier) ? lane.tier : "small";
     byTier[tier].push(lane);
   }
   for (const tier of LANE_TIERS) {
     renderLaneSilo(document.getElementById(`lanes-${tier}`), byTier[tier]);
+  }
+  renderResourceSilo(document.getElementById("lanes-resource"), resources);
+}
+
+// ---- additional resources (2026-12-30) -------------------------------------
+// Shared capacity that cuts across lane size, synced by summarizer/resource_state.py
+// as lane_state rows with tier "resource": provider = name, model = what is counted,
+// capacity = remaining as text, reopens_at = next reset, reason = detail.
+// Light green = credits remain, light orange = critically low, light red = exhausted.
+const RESOURCE_NAMES = {
+  tavily: "Tavily",
+  openrouter: "OpenRouter",
+  cloudflare: "Cloudflare Workers AI",
+  "google-drive": "Google Drive",
+};
+const RESOURCE_STATUS_META = {
+  ok: { cls: "good", label: "Available" },
+  low: { cls: "warning", label: "Critically low" },
+  exhausted: { cls: "critical", label: "Exhausted" },
+  unknown: { cls: "neutral", label: "Unknown" },
+};
+
+function renderResourceSilo(container, resources) {
+  if (!container) return;
+  container.innerHTML = "";
+  if (!resources.length) {
+    container.innerHTML = '<p class="muted">No resource data yet — the summarizer syncs this once per run.</p>';
+    return;
+  }
+  for (const r of resources) {
+    const meta = RESOURCE_STATUS_META[r.status] || RESOURCE_STATUS_META.unknown;
+    const card = document.createElement("div");
+    card.className = `lane-card status-${meta.cls}`;
+    const resets = r.reopens_at ? new Date(r.reopens_at).toLocaleString() : "";
+    card.innerHTML = `
+      <div class="lane-name">${escapeHtml(RESOURCE_NAMES[r.provider] || r.provider)} · ${escapeHtml(r.model)}</div>
+      <div class="lane-status"><span class="dot" aria-hidden="true"></span>${escapeHtml(meta.label)}</div>
+      <div class="lane-meta">Capacity: ${escapeHtml(String(r.capacity || "?"))}</div>
+      ${r.reason ? `<div class="lane-meta">${escapeHtml(r.reason)}</div>` : ""}
+      ${resets ? `<div class="lane-meta">Resets: ${escapeHtml(resets)}</div>` : ""}
+    `;
+    container.appendChild(card);
   }
 }
 
